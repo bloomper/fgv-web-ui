@@ -18,6 +18,10 @@
   "noAccessTitle": "You do not have access",
   "noAccessText": "Your FGV account ({email}) does not have access to {application}. Ask an administrator for access, or log out and log in with another account.",
   "switchApplication": "Switch application",
+  "cancel": "Cancel",
+  "confirm": "Confirm",
+  "search": "Search",
+  "noMatches": "Nothing matches",
   "applications": {
     "membership": "Membership",
     "spexipedia": "Spexipedia",

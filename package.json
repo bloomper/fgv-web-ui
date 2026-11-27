@@ -1,6 +1,6 @@
 {
   "name": "@bloomper/fgv-web-ui",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "The shared base of the FGV web applications: theme, shadcn components and the application shell",
   "license": "UNLICENSED",
   "repository": {

@@ -10,6 +10,9 @@ import {AppSwitcher} from "./app-switcher.js";
 import {NavMain} from "./nav-main.js";
 import {FgvShellProvider} from "./shell-provider.js";
 import {LanguageToggle, ModeToggle} from "./toggles.js";
+import {ConfirmButton} from "./confirm-button.js";
+import {type Dialogs, DialogsProvider, useDialogs} from "./dialogs.js";
+import {Page, PageHeader} from "./page-header.js";
 
 const sv = fgvMessages.sv;
 const setTheme = vi.hoisted(() => vi.fn());
@@ -171,5 +174,70 @@ describe("NavMain", () => {
         render(tree());
 
         expect(screen.getByRole("link", {name: "Hantera"}).getAttribute("data-active")).not.toBeNull();
+    });
+});
+
+describe("confirmations", () => {
+    it("asks with an alert dialog before ConfirmButton acts", async () => {
+        const onConfirm = vi.fn();
+
+        render(withShell(<ConfirmButton label="Ta bort" title="Ta bort spexet?" variant="destructive"
+                                        onConfirm={onConfirm}/>));
+
+        await userEvent.click(screen.getByRole("button", {name: "Ta bort"}));
+        expect(await screen.findByRole("alertdialog", {name: "Ta bort spexet?"})).toBeDefined();
+
+        await userEvent.click(screen.getByRole("button", {name: sv.confirm}));
+        expect(onConfirm).toHaveBeenCalledOnce();
+    });
+
+    it("resolves useDialogs().confirm with the answer, in the same alert dialog", async () => {
+        let dialogs: Dialogs | undefined;
+        const Capture = () => {
+            dialogs = useDialogs();
+            return null;
+        };
+
+        render(withShell(<DialogsProvider><Capture/></DialogsProvider>));
+
+        const confirmed = dialogs!.confirm({title: "Tömma papperskorgen?", destructive: true});
+        expect(await screen.findByRole("alertdialog", {name: "Tömma papperskorgen?"})).toBeDefined();
+        await userEvent.click(screen.getByRole("button", {name: sv.cancel}));
+        expect(await confirmed).toBe(false);
+
+        const again = dialogs!.confirm({title: "Tömma papperskorgen?", confirmLabel: "Töm"});
+        await userEvent.click(await screen.findByRole("button", {name: "Töm"}));
+        expect(await again).toBe(true);
+    });
+
+    it("resolves a prompt with the trimmed text", async () => {
+        let dialogs: Dialogs | undefined;
+        const Capture = () => {
+            dialogs = useDialogs();
+            return null;
+        };
+
+        render(withShell(<DialogsProvider><Capture/></DialogsProvider>));
+
+        const name = dialogs!.prompt({title: "Ny spellista", label: "Namn"});
+        await userEvent.type(await screen.findByLabelText("Namn"), "  Favoriter ");
+        await userEvent.click(screen.getByRole("button", {name: sv.confirm}));
+        expect(await name).toBe("Favoriter");
+    });
+});
+
+describe("Page", () => {
+    it("keeps data pages close and gives content pages room", () => {
+        const {container} = render(
+            <>
+                <Page><PageHeader title="Spexare"/></Page>
+                <Page variant="content"><PageHeader title="Om spexet"/></Page>
+            </>,
+        );
+        const [data, content] = container.querySelectorAll("[data-page]");
+
+        expect(data.className).toContain("gap-4");
+        expect(content.className).toContain("gap-6");
+        expect(screen.getAllByRole("heading", {level: 1})).toHaveLength(2);
     });
 });

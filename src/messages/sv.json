@@ -18,6 +18,10 @@
   "noAccessTitle": "Du har inte åtkomst",
   "noAccessText": "Ditt FGV-konto ({email}) har inte åtkomst till {application}. Be en administratör om åtkomst, eller logga ut och logga in med ett annat konto.",
   "switchApplication": "Byt applikation",
+  "cancel": "Avbryt",
+  "confirm": "Bekräfta",
+  "search": "Sök",
+  "noMatches": "Inget matchar",
   "applications": {
     "membership": "Medlemskap",
     "spexipedia": "Spexipedia",
