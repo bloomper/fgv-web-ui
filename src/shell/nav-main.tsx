@@ -4,7 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { ChevronRight, type LucideIcon } from "lucide-react";
 
-import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "../ui/collapsible";
+import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "../ui/collapsible.js";
 import {
   SidebarGroup,
   SidebarMenu,
@@ -14,10 +14,10 @@ import {
   SidebarMenuSubButton,
   SidebarMenuSubItem,
   useSidebar,
-} from "../ui/sidebar";
+} from "../ui/sidebar.js";
 import { usePathname } from "next/navigation";
 import { useTranslations } from "next-intl";
-import { isWithin } from "./nav-active";
+import { isWithin } from "./nav-active.js";
 
 export interface NavLink {
   title: string;

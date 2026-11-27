@@ -1,8 +1,8 @@
 import type {ReactNode} from "react";
 import Link from "next/link";
 import {useTranslations} from "next-intl";
-import {Button} from "../ui/button";
-import type {ApplicationId} from "./applications";
+import {Button} from "../ui/button.js";
+import type {ApplicationId} from "./applications.js";
 
 /**
  * A whole-screen message: not found, forbidden, no access, a failed login. The heading is set like every page title.

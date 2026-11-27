@@ -1,5 +1,5 @@
 import {describe, expect, it} from "vitest";
-import {isWithin} from "./nav-active";
+import {isWithin} from "./nav-active.js";
 
 describe("isWithin", () => {
     it("matches the page itself and the pages beneath it", () => {

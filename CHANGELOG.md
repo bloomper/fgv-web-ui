@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.2.0
+
+- `ui/tabs` is now the upstream shadcn `base-vega` component (the one Spexregister uses), with `variant="default"`
+  and `variant="line"`. 0.1.0 shipped Spexipedia's underlined tabs, which had no variants: in Spexipedia, use
+  `<TabsList variant="line">` for the same look.
+- Fix: the compiled files import each other with `.js` extensions, and the messages with `with {type: "json"}`, so
+  they also load in plain Node (Vitest, which runs `node_modules` outside the bundler). 0.1.0 only worked through a
+  bundler.
+- Interaction tests for `ModeToggle`, `LanguageToggle`, `AppSwitcher` and `NavMain`, moved here from Spexregister.
+
 ## 0.1.0
 
 First version, lifted from the eight FGV web applications.

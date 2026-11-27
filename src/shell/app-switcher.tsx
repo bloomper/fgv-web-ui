@@ -15,7 +15,7 @@ import {
     Music,
 } from "lucide-react";
 import {useTranslations} from "next-intl";
-import {Button} from "../ui/button";
+import {Button} from "../ui/button.js";
 import {
     DropdownMenu,
     DropdownMenuContent,
@@ -23,9 +23,9 @@ import {
     DropdownMenuItem,
     DropdownMenuLabel,
     DropdownMenuTrigger,
-} from "../ui/dropdown-menu";
-import type {Application, ApplicationId} from "./applications";
-import {useFgvShell} from "./shell-provider";
+} from "../ui/dropdown-menu.js";
+import type {Application, ApplicationId} from "./applications.js";
+import {useFgvShell} from "./shell-provider.js";
 
 /** The icon that stands for each application, here and anywhere else an application is shown. */
 export const APPLICATION_ICONS: Record<ApplicationId, LucideIcon> = {

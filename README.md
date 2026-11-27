@@ -130,6 +130,15 @@ application must share one `SidebarProvider`.
 
 Colour links with `text-link`, not `text-primary`. `primary` is a fill colour; in dark mode it is too dark for text.
 
+### 6. Tests
+
+Vitest loads packages in `node_modules` without its mocks. If the application mocks `next-intl` (or anything else the
+shell uses) in its setup file, inline the package so the mock reaches it:
+
+```ts
+test: {server: {deps: {inline: ["@bloomper/fgv-web-ui"]}}}
+```
+
 ## Developing
 
 ```

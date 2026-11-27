@@ -3,12 +3,12 @@
 import * as React from "react";
 import {MenuIcon} from "lucide-react";
 import {useTranslations} from "next-intl";
-import {Button} from "../ui/button";
-import {useSidebar} from "../ui/sidebar";
-import {cn} from "../lib/utils";
-import {useIsClient} from "../hooks/use-is-client";
-import {AppSwitcher} from "./app-switcher";
-import type {Application} from "./applications";
+import {Button} from "../ui/button.js";
+import {useSidebar} from "../ui/sidebar.js";
+import {cn} from "../lib/utils.js";
+import {useIsClient} from "../hooks/use-is-client.js";
+import {AppSwitcher} from "./app-switcher.js";
+import type {Application} from "./applications.js";
 
 /**
  * The sticky header of every FGV application: the menu button (phones), the application switcher, and the

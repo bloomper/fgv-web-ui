@@ -1,10 +1,10 @@
 import {describe, expect, it} from "vitest";
 import {render, screen} from "@testing-library/react";
 import {NextIntlClientProvider} from "next-intl";
-import {fgvMessages} from "../i18n";
-import {AppSwitcher} from "./app-switcher";
-import {DataEmpty} from "./data-empty";
-import {PageHeader} from "./page-header";
+import {fgvMessages} from "../i18n.js";
+import {AppSwitcher} from "./app-switcher.js";
+import {DataEmpty} from "./data-empty.js";
+import {PageHeader} from "./page-header.js";
 
 const withIntl = (children: React.ReactNode) => (
     <NextIntlClientProvider locale="sv" messages={{FgvUi: fgvMessages.sv}}>{children}</NextIntlClientProvider>

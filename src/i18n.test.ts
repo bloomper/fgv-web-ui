@@ -1,5 +1,5 @@
 import {describe, expect, it} from "vitest";
-import {fgvMessages, withFgvMessages} from "./i18n";
+import {fgvMessages, withFgvMessages} from "./i18n.js";
 
 const keys = (value: unknown, prefix = ""): string[] =>
     typeof value === "object" && value !== null

@@ -5,7 +5,7 @@ import Link from "next/link";
 import {usePathname} from "next/navigation";
 import {PanelLeftCloseIcon, PanelLeftOpenIcon, XIcon, type LucideIcon} from "lucide-react";
 import {useTranslations} from "next-intl";
-import {Button} from "../ui/button";
+import {Button} from "../ui/button.js";
 import {
     SidebarGroup,
     SidebarGroupContent,
@@ -14,11 +14,11 @@ import {
     SidebarMenuButton,
     SidebarMenuItem,
     useSidebar,
-} from "../ui/sidebar";
-import {Tooltip, TooltipContent, TooltipTrigger} from "../ui/tooltip";
-import {useIsClient} from "../hooks/use-is-client";
-import {Logo} from "./logo";
-import {LogoText} from "./logo-text";
+} from "../ui/sidebar.js";
+import {Tooltip, TooltipContent, TooltipTrigger} from "../ui/tooltip.js";
+import {useIsClient} from "../hooks/use-is-client.js";
+import {Logo} from "./logo.js";
+import {LogoText} from "./logo-text.js";
 
 /**
  * The top of every FGV sidebar: the FGV crest and the "Föreningen Gamla Västar" wordmark, linking to fgv.nu, and the

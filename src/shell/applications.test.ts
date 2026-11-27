@@ -1,5 +1,5 @@
 import {describe, expect, it} from "vitest";
-import {APPLICATIONS, resolveApplications} from "./applications";
+import {APPLICATIONS, resolveApplications} from "./applications.js";
 
 const env = {
     SPEXIPEDIA_WEB_URL: "https://spexipedia.example/",

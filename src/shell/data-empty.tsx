@@ -1,7 +1,7 @@
 import type {ReactNode} from "react";
 import {type LucideIcon, Search} from "lucide-react";
 import {useTranslations} from "next-intl";
-import {Empty, EmptyContent, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle} from "../ui/empty";
+import {Empty, EmptyContent, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle} from "../ui/empty.js";
 
 /**
  * Shown when a list has nothing to show. Say why it is empty and, in `children`, offer what to do about it.

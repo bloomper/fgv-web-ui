@@ -1,5 +1,5 @@
-import sv from "./messages/sv.json";
-import en from "./messages/en.json";
+import sv from "./messages/sv.json" with {type: "json"};
+import en from "./messages/en.json" with {type: "json"};
 
 /** The shell's own texts per locale. The keys are the same in every locale. */
 export const fgvMessages = {sv, en} satisfies Record<string, typeof sv>;

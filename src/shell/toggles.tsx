@@ -4,10 +4,10 @@ import * as React from "react";
 import {Languages, Moon, Sun} from "lucide-react";
 import {useTheme} from "next-themes";
 import {useLocale, useTranslations} from "next-intl";
-import {Button} from "../ui/button";
-import {DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger} from "../ui/dropdown-menu";
-import {SE, US} from "./flags";
-import {useFgvShell} from "./shell-provider";
+import {Button} from "../ui/button.js";
+import {DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger} from "../ui/dropdown-menu.js";
+import {SE, US} from "./flags.js";
+import {useFgvShell} from "./shell-provider.js";
 
 type Theme = "light" | "dark" | "system";
 
