@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.3.1
+
+- Light `--muted-foreground` darkened from `oklch(0.553 …)` to `oklch(0.545 …)`: 4.6:1 on `--muted` (was 4.4:1, under 4.5:1),
+  e.g. avatar initials and grey text on muted areas; 5.0:1 on the background.
+- Dark `--sidebar-primary` from lightness 0.623 to 0.546, the light value: its foreground on it is 4.7:1 (was 3.5:1).
+
 ## 0.3.0
 
 - `Page` (`shell/page-header`): the frame of every page, `variant="data"` (`gap-4`) or `"content"` (`gap-6`), with
