@@ -10,14 +10,14 @@ from one application's content stay in that application.
 
 ## What is in it
 
-| Import | What |
-| --- | --- |
-| `@bloomper/fgv-web-ui/styles.css` | Theme tokens (light and dark), base layer, `link-row` / `row-link`, header touch targets, print rules |
-| `@bloomper/fgv-web-ui/ui/<name>` | The shadcn `base-vega` components: `button`, `dialog`, `sidebar`, `dropdown-menu`, … |
+| Import                              | What                                                                                                                                                                                                                                                         |
+| ----------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `@bloomper/fgv-web-ui/styles.css`   | Theme tokens (light and dark), base layer, `link-row` / `row-link`, header touch targets, print rules                                                                                                                                                        |
+| `@bloomper/fgv-web-ui/ui/<name>`    | The shadcn `base-vega` components: `button`, `dialog`, `sidebar`, `dropdown-menu`, …                                                                                                                                                                         |
 | `@bloomper/fgv-web-ui/shell/<name>` | The application shell: `site-header`, `app-switcher`, `applications`, `sidebar-parts`, `nav-main`, `toggles`, `page-header`, `dialogs`, `confirm-button`, `data-empty`, `status-pages`, `logo`, `logo-text`, `logo-home`, `theme-provider`, `shell-provider` |
-| `@bloomper/fgv-web-ui/messages` | `withFgvMessages(locale, messages)`, which adds the shell's texts under `FgvUi` |
-| `@bloomper/fgv-web-ui/utils` | `cn` |
-| `@bloomper/fgv-web-ui/hooks/<name>` | `use-is-client`, `use-mobile` |
+| `@bloomper/fgv-web-ui/messages`     | `withFgvMessages(locale, messages)`, which adds the shell's texts under `FgvUi`                                                                                                                                                                              |
+| `@bloomper/fgv-web-ui/utils`        | `cn`                                                                                                                                                                                                                                                         |
+| `@bloomper/fgv-web-ui/hooks/<name>` | `use-is-client`, `use-mobile`                                                                                                                                                                                                                                |
 
 ## Using it in an application
 

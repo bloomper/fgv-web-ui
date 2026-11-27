@@ -1,6 +1,6 @@
 {
   "name": "@bloomper/fgv-web-ui",
-  "version": "0.3.1",
+  "version": "0.3.2",
   "description": "The shared base of the FGV web applications: theme, shadcn components and the application shell",
   "license": "UNLICENSED",
   "repository": {
@@ -50,7 +50,9 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "test:watch": "vitest",
-    "prepublishOnly": "npm run typecheck && npm test && npm run build"
+    "prepublishOnly": "npm run typecheck && npm test && npm run build",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
   },
   "peerDependencies": {
     "@base-ui/react": "^1.9.0",
@@ -96,6 +98,8 @@
     "next": "16.4.6",
     "next-intl": "4.16.2",
     "next-themes": "0.4.6",
+    "prettier": "^3.10.1",
+    "prettier-plugin-tailwindcss": "^0.8.1",
     "react": "19.3.1",
     "react-day-picker": "10.0.2",
     "react-dom": "19.3.1",

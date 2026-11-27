@@ -3,11 +3,11 @@
  * e.g. "Spexare" on `/spexare/123`. The start page `/` matches only itself.
  */
 export function isWithin(pathname: string, url: string): boolean {
-    if (url === "/") {
-        return pathname === "/";
-    }
+  if (url === "/") {
+    return pathname === "/";
+  }
 
-    const base = url.replace(/\/+$/, "");
+  const base = url.replace(/\/+$/, "");
 
-    return pathname === base || pathname.startsWith(`${base}/`);
+  return pathname === base || pathname.startsWith(`${base}/`);
 }

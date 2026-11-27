@@ -1,5 +1,5 @@
-import type {ReactNode} from "react";
-import {cn} from "../lib/utils.js";
+import type { ReactNode } from "react";
+import { cn } from "../lib/utils.js";
 
 /**
  * The frame of every page in the FGV applications: the padding from the edges (`p-4`, `md:p-8`) and the space between
@@ -8,20 +8,22 @@ import {cn} from "../lib/utils.js";
  * skeleton sits where the page will.
  */
 export function Page({
-    variant = "data",
-    className,
-    children,
+  variant = "data",
+  className,
+  children,
 }: {
-    variant?: "data" | "content";
-    className?: string;
-    children: ReactNode;
+  variant?: "data" | "content";
+  className?: string;
+  children: ReactNode;
 }) {
-    return (
-        <div data-page={variant}
-             className={cn("flex flex-1 flex-col p-4 md:p-8", variant === "content" ? "gap-6" : "gap-4", className)}>
-            {children}
-        </div>
-    );
+  return (
+    <div
+      data-page={variant}
+      className={cn("flex flex-1 flex-col p-4 md:p-8", variant === "content" ? "gap-6" : "gap-4", className)}
+    >
+      {children}
+    </div>
+  );
 }
 
 /**
@@ -33,31 +35,31 @@ export function Page({
  * - `description`: running text, held to a readable measure; line breaks in it are kept.
  */
 export function PageHeader({
-    title,
-    eyebrow,
-    badges,
-    description,
-    actions,
+  title,
+  eyebrow,
+  badges,
+  description,
+  actions,
 }: {
-    title: ReactNode;
-    eyebrow?: ReactNode;
-    badges?: ReactNode;
-    description?: ReactNode;
-    actions?: ReactNode;
+  title: ReactNode;
+  eyebrow?: ReactNode;
+  badges?: ReactNode;
+  description?: ReactNode;
+  actions?: ReactNode;
 }) {
-    return (
-        <div className="space-y-1">
-            {eyebrow && <div className="text-sm text-muted-foreground">{eyebrow}</div>}
-            <div className="flex flex-wrap items-center justify-between gap-2">
-                <div className="flex min-w-0 flex-wrap items-center gap-2">
-                    <h1 className="text-2xl font-bold tracking-tight">{title}</h1>
-                    {badges}
-                </div>
-                {actions && <div className="flex flex-wrap items-center gap-2">{actions}</div>}
-            </div>
-            {description && (
-                <p className="max-w-prose text-sm whitespace-pre-line text-pretty text-muted-foreground">{description}</p>
-            )}
+  return (
+    <div className="space-y-1">
+      {eyebrow && <div className="text-muted-foreground text-sm">{eyebrow}</div>}
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <div className="flex min-w-0 flex-wrap items-center gap-2">
+          <h1 className="text-2xl font-bold tracking-tight">{title}</h1>
+          {badges}
         </div>
-    );
+        {actions && <div className="flex flex-wrap items-center gap-2">{actions}</div>}
+      </div>
+      {description && (
+        <p className="text-muted-foreground max-w-prose text-sm text-pretty whitespace-pre-line">{description}</p>
+      )}
+    </div>
+  );
 }

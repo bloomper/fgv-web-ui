@@ -1,8 +1,8 @@
-import sv from "./messages/sv.json" with {type: "json"};
-import en from "./messages/en.json" with {type: "json"};
+import sv from "./messages/sv.json" with { type: "json" };
+import en from "./messages/en.json" with { type: "json" };
 
 /** The shell's own texts per locale. The keys are the same in every locale. */
-export const fgvMessages = {sv, en} satisfies Record<string, typeof sv>;
+export const fgvMessages = { sv, en } satisfies Record<string, typeof sv>;
 
 export type FgvLocale = keyof typeof fgvMessages;
 
@@ -13,8 +13,11 @@ export type FgvLocale = keyof typeof fgvMessages;
  *
  * A locale the shell does not have falls back to Swedish.
  */
-export function withFgvMessages<M extends Record<string, unknown>>(locale: string, messages: M): M & { FgvUi: typeof sv } {
-    const own = locale in fgvMessages ? fgvMessages[locale as FgvLocale] : fgvMessages.sv;
+export function withFgvMessages<M extends Record<string, unknown>>(
+  locale: string,
+  messages: M
+): M & { FgvUi: typeof sv } {
+  const own = locale in fgvMessages ? fgvMessages[locale as FgvLocale] : fgvMessages.sv;
 
-    return {...messages, FgvUi: own};
+  return { ...messages, FgvUi: own };
 }

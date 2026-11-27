@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.3.2
+
+- Prettier, with the same `.prettierrc` as the applications (2-space indentation, `printWidth` 120), and
+  `npm run format` / `npm run format:check`. The whole repository is formatted with it; no behaviour changes, but
+  Tailwind class names in the compiled components are now in Prettier's sorted order.
+
 ## 0.3.1
 
 - Light `--muted-foreground` darkened from `oklch(0.553 …)` to `oklch(0.545 …)`: 4.6:1 on `--muted` (was 4.4:1, under 4.5:1),

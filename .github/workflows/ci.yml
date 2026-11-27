@@ -3,7 +3,7 @@ name: CI
 on:
   push:
     branches: [develop, main]
-    tags: ['v*']
+    tags: ["v*"]
   pull_request:
 
 jobs:
@@ -17,8 +17,8 @@ jobs:
       - name: Set up Node.js
         uses: actions/setup-node@v7
         with:
-          node-version-file: '.nvmrc'
-          cache: 'npm'
+          node-version-file: ".nvmrc"
+          cache: "npm"
       - name: Install
         run: npm ci
       - name: Typecheck
@@ -42,10 +42,10 @@ jobs:
       - name: Set up Node.js
         uses: actions/setup-node@v7
         with:
-          node-version-file: '.nvmrc'
-          cache: 'npm'
-          registry-url: 'https://npm.pkg.github.com'
-          scope: '@bloomper'
+          node-version-file: ".nvmrc"
+          cache: "npm"
+          registry-url: "https://npm.pkg.github.com"
+          scope: "@bloomper"
       - name: Check that the tag matches package.json
         run: |
           version="$(node -p 'require("./package.json").version')"

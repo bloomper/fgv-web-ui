@@ -43,7 +43,11 @@ export function NavMain({ items }: { items: NavItem[] }) {
     <SidebarGroup>
       <SidebarMenu>
         {items.map((item) => (
-          <NavMainItem key={item.title} item={item} pathname={pathname} />
+          <NavMainItem
+            key={item.title}
+            item={item}
+            pathname={pathname}
+          />
         ))}
       </SidebarMenu>
     </SidebarGroup>
@@ -59,7 +63,10 @@ function NavMainItem({ item, pathname }: { item: NavItem; pathname: string }) {
   // Only rendered for an item with an address
   const linkProps = { href: item.url ?? "" };
 
-  const isActive = Boolean(item.isActive || item.items?.some(sub => isWithin(pathname, sub.url) || sub.items?.some(inner => isWithin(pathname, inner.url))));
+  const isActive = Boolean(
+    item.isActive ||
+    item.items?.some((sub) => isWithin(pathname, sub.url) || sub.items?.some((inner) => isWithin(pathname, inner.url)))
+  );
 
   const [open, setOpen] = useState(isActive);
   const [wasActive, setWasActive] = useState(isActive);
@@ -72,48 +79,60 @@ function NavMainItem({ item, pathname }: { item: NavItem; pathname: string }) {
   }
 
   return (
-    <Collapsible open={open} onOpenChange={setOpen} className="group/menu-item" render={<SidebarMenuItem />}>
+    <Collapsible
+      open={open}
+      onOpenChange={setOpen}
+      className="group/menu-item"
+      render={<SidebarMenuItem />}
+    >
       {hasSubItems && !item.url ? (
         <CollapsibleTrigger
           render={
-            <SidebarMenuButton tooltip={item.title} isActive={isActive}
-                               onClick={() => {
-                                 // The collapsed sidebar shows no entries: widen it to show them
-                                 if (state === "collapsed" && !isMobile) {
-                                   setSidebarOpen(true);
-                                   setOpen(true);
-                                 }
-                               }} />
+            <SidebarMenuButton
+              tooltip={item.title}
+              isActive={isActive}
+              onClick={() => {
+                // The collapsed sidebar shows no entries: widen it to show them
+                if (state === "collapsed" && !isMobile) {
+                  setSidebarOpen(true);
+                  setOpen(true);
+                }
+              }}
+            />
           }
         >
           {item.icon && <item.icon />}
           <span>{item.title}</span>
-          <ChevronRight
-            className="ml-auto size-4 transition-transform duration-200 group-data-open/menu-item:rotate-90" />
+          <ChevronRight className="ml-auto size-4 transition-transform duration-200 group-data-open/menu-item:rotate-90" />
         </CollapsibleTrigger>
       ) : hasSubItems ? (
         <div
-          className={`flex items-center rounded-md transition-colors hover:bg-sidebar-accent ${isActive ? "bg-sidebar-accent" : ""}`}>
-          <SidebarMenuButton tooltip={item.title} isActive={isActive}
-                             className="hover:bg-transparent! active:bg-transparent!"
-                             render={<LinkComponent {...linkProps} />}>
+          className={`hover:bg-sidebar-accent flex items-center rounded-md transition-colors ${isActive ? "bg-sidebar-accent" : ""}`}
+        >
+          <SidebarMenuButton
+            tooltip={item.title}
+            isActive={isActive}
+            className="hover:bg-transparent! active:bg-transparent!"
+            render={<LinkComponent {...linkProps} />}
+          >
             {item.icon && <item.icon />}
             <span>{item.title}</span>
           </SidebarMenuButton>
           <CollapsibleTrigger
             render={
-              <button
-                className="mr-1 flex size-7 items-center justify-center rounded-md hover:bg-sidebar-accent-foreground/10 transition-transform group-data-[collapsible=icon]:hidden" />
+              <button className="hover:bg-sidebar-accent-foreground/10 mr-1 flex size-7 items-center justify-center rounded-md transition-transform group-data-[collapsible=icon]:hidden" />
             }
           >
-            <ChevronRight
-              className="size-4 transition-transform duration-200 group-data-open/menu-item:rotate-90" />
+            <ChevronRight className="size-4 transition-transform duration-200 group-data-open/menu-item:rotate-90" />
             <span className="sr-only">{t("toggle")}</span>
           </CollapsibleTrigger>
         </div>
       ) : (
-        <SidebarMenuButton tooltip={item.title} isActive={item.isActive ?? isWithin(pathname, item.url ?? "")}
-                           render={<LinkComponent {...linkProps} />}>
+        <SidebarMenuButton
+          tooltip={item.title}
+          isActive={item.isActive ?? isWithin(pathname, item.url ?? "")}
+          render={<LinkComponent {...linkProps} />}
+        >
           {item.icon && <item.icon />}
           <span>{item.title}</span>
         </SidebarMenuButton>
@@ -123,7 +142,11 @@ function NavMainItem({ item, pathname }: { item: NavItem; pathname: string }) {
         <CollapsibleContent>
           <SidebarMenuSub className="mr-0! pr-0!">
             {item.items?.map((subItem) => (
-              <NavSubItem key={subItem.title} item={subItem} pathname={pathname} />
+              <NavSubItem
+                key={subItem.title}
+                item={subItem}
+                pathname={pathname}
+              />
             ))}
           </SidebarMenuSub>
         </CollapsibleContent>
@@ -135,7 +158,9 @@ function NavMainItem({ item, pathname }: { item: NavItem; pathname: string }) {
 function NavSubItem({ item, pathname }: { item: NavLink; pathname: string }) {
   const t = useTranslations("FgvUi");
   const hasInnerItems = !!item.items?.length;
-  const isSubActive = Boolean(isWithin(pathname, item.url) || item.items?.some(inner => isWithin(pathname, inner.url)));
+  const isSubActive = Boolean(
+    isWithin(pathname, item.url) || item.items?.some((inner) => isWithin(pathname, inner.url))
+  );
 
   const [subOpen, setSubOpen] = useState(isSubActive);
   const [wasSubActive, setWasSubActive] = useState(isSubActive);
@@ -150,7 +175,10 @@ function NavSubItem({ item, pathname }: { item: NavLink; pathname: string }) {
   if (!hasInnerItems) {
     return (
       <SidebarMenuSubItem>
-        <SidebarMenuSubButton isActive={isWithin(pathname, item.url)} render={<Link href={item.url} />}>
+        <SidebarMenuSubButton
+          isActive={isWithin(pathname, item.url)}
+          render={<Link href={item.url} />}
+        >
           {item.icon && <item.icon className="size-4" />}
           <span>{item.title}</span>
         </SidebarMenuSubButton>
@@ -160,22 +188,27 @@ function NavSubItem({ item, pathname }: { item: NavLink; pathname: string }) {
 
   return (
     <SidebarMenuSubItem>
-      <Collapsible open={subOpen} onOpenChange={setSubOpen} className="group/sub-menu-item">
+      <Collapsible
+        open={subOpen}
+        onOpenChange={setSubOpen}
+        className="group/sub-menu-item"
+      >
         <div
-          className={`flex items-center rounded-md transition-colors hover:bg-sidebar-accent ${isSubActive ? "bg-sidebar-accent" : ""}`}>
-          <Link href={item.url}
-                className="flex flex-1 items-center gap-2 px-2 py-1.5 text-sm font-medium outline-none focus-visible:ring-2 focus-visible:ring-sidebar-ring">
+          className={`hover:bg-sidebar-accent flex items-center rounded-md transition-colors ${isSubActive ? "bg-sidebar-accent" : ""}`}
+        >
+          <Link
+            href={item.url}
+            className="focus-visible:ring-sidebar-ring flex flex-1 items-center gap-2 px-2 py-1.5 text-sm font-medium outline-none focus-visible:ring-2"
+          >
             {item.icon && <item.icon className="size-4" />}
             <span className="truncate">{item.title}</span>
           </Link>
           <CollapsibleTrigger
             render={
-              <button
-                className="mr-1 flex size-6 items-center justify-center rounded-md hover:bg-sidebar-accent-foreground/10 transition-transform" />
+              <button className="hover:bg-sidebar-accent-foreground/10 mr-1 flex size-6 items-center justify-center rounded-md transition-transform" />
             }
           >
-            <ChevronRight
-              className="size-4 transition-transform duration-200 group-data-open/sub-menu-item:rotate-90" />
+            <ChevronRight className="size-4 transition-transform duration-200 group-data-open/sub-menu-item:rotate-90" />
             <span className="sr-only">{t("toggle")}</span>
           </CollapsibleTrigger>
         </div>
@@ -183,8 +216,10 @@ function NavSubItem({ item, pathname }: { item: NavLink; pathname: string }) {
           <SidebarMenuSub className="mr-0! pr-0!">
             {item.items?.map((innerItem) => (
               <SidebarMenuSubItem key={innerItem.title}>
-                <SidebarMenuSubButton isActive={isWithin(pathname, innerItem.url)}
-                                      render={<Link href={innerItem.url} />}>
+                <SidebarMenuSubButton
+                  isActive={isWithin(pathname, innerItem.url)}
+                  render={<Link href={innerItem.url} />}
+                >
                   <span>{innerItem.title}</span>
                 </SidebarMenuSubButton>
               </SidebarMenuSubItem>
