@@ -1,0 +1,31 @@
+{
+  "close": "Stäng",
+  "toggle": "Växla",
+  "showMenu": "Visa menyn",
+  "hideMenu": "Dölj menyn",
+  "toggleTheme": "Byt tema",
+  "themeLight": "Ljust",
+  "themeDark": "Mörkt",
+  "themeSystem": "System",
+  "toggleLanguage": "Byt språk",
+  "noDataHeading": "Ingen data hittades",
+  "noDataDescription": "Det finns inget att visa just nu. Försök igen senare.",
+  "home": "Till startsidan",
+  "notFoundTitle": "Sidan finns inte",
+  "notFoundText": "Sidan finns inte, eller så har du inte tillgång till den.",
+  "forbiddenTitle": "Du har inte behörighet",
+  "forbiddenText": "Du har inte behörighet till den här sidan. Be en administratör om du behöver den.",
+  "noAccessTitle": "Du har inte åtkomst",
+  "noAccessText": "Ditt FGV-konto ({email}) har inte åtkomst till {application}. Be en administratör om åtkomst, eller logga ut och logga in med ett annat konto.",
+  "switchApplication": "Byt applikation",
+  "applications": {
+    "membership": "Medlemskap",
+    "spexipedia": "Spexipedia",
+    "spexregister": "Spexregister",
+    "revival": "Nyuppsättning",
+    "spexflix": "Spexflix",
+    "spexify": "Spexify",
+    "spexgram": "Spexgram",
+    "archive": "Spexarkiv"
+  }
+}

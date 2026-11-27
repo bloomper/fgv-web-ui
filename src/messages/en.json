@@ -1,0 +1,31 @@
+{
+  "close": "Close",
+  "toggle": "Toggle",
+  "showMenu": "Show menu",
+  "hideMenu": "Hide menu",
+  "toggleTheme": "Change theme",
+  "themeLight": "Light",
+  "themeDark": "Dark",
+  "themeSystem": "System",
+  "toggleLanguage": "Change language",
+  "noDataHeading": "No data found",
+  "noDataDescription": "There is nothing to show right now. Try again later.",
+  "home": "To the home page",
+  "notFoundTitle": "Page not found",
+  "notFoundText": "The page does not exist, or you do not have access to it.",
+  "forbiddenTitle": "You do not have permission",
+  "forbiddenText": "You do not have permission to see this page. Ask an administrator if you need it.",
+  "noAccessTitle": "You do not have access",
+  "noAccessText": "Your FGV account ({email}) does not have access to {application}. Ask an administrator for access, or log out and log in with another account.",
+  "switchApplication": "Switch application",
+  "applications": {
+    "membership": "Membership",
+    "spexipedia": "Spexipedia",
+    "spexregister": "Spexregister",
+    "revival": "Nyuppsättning",
+    "spexflix": "Spexflix",
+    "spexify": "Spexify",
+    "spexgram": "Spexgram",
+    "archive": "Spexarkiv"
+  }
+}

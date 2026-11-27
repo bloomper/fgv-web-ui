@@ -1,1 +1,151 @@
 # fgv-web-ui
+
+The shared base of the FGV web applications (Spexregister, Spexipedia, Spexify, Spexflix, Spexgram, Spexarkiv,
+Medlemskap and Nyuppsättning): the theme, the shadcn components and the application shell. Published as
+`@bloomper/fgv-web-ui` to GitHub Packages.
+
+The design rules behind it are in the FGV design system. What every application must keep and where each may deviate
+is in its "Per-app latitude" section. Things that are the same in every application belong here; things that come
+from one application's content stay in that application.
+
+## What is in it
+
+| Import | What |
+| --- | --- |
+| `@bloomper/fgv-web-ui/styles.css` | Theme tokens (light and dark), base layer, `link-row` / `row-link`, header touch targets, print rules |
+| `@bloomper/fgv-web-ui/ui/<name>` | The shadcn `base-vega` components: `button`, `dialog`, `sidebar`, `dropdown-menu`, … |
+| `@bloomper/fgv-web-ui/shell/<name>` | The application shell: `site-header`, `app-switcher`, `applications`, `sidebar-parts`, `nav-main`, `toggles`, `page-header`, `data-empty`, `status-pages`, `logo`, `logo-text`, `logo-home`, `theme-provider`, `shell-provider` |
+| `@bloomper/fgv-web-ui/messages` | `withFgvMessages(locale, messages)`, which adds the shell's texts under `FgvUi` |
+| `@bloomper/fgv-web-ui/utils` | `cn` |
+| `@bloomper/fgv-web-ui/hooks/<name>` | `use-is-client`, `use-mobile` |
+
+## Using it in an application
+
+### 1. Install from GitHub Packages
+
+GitHub Packages needs a token even to install. Add `.npmrc` at the application's root:
+
+```
+@bloomper:registry=https://npm.pkg.github.com
+//npm.pkg.github.com/:_authToken=${NODE_AUTH_TOKEN}
+```
+
+Locally, export `NODE_AUTH_TOKEN` as a classic personal access token with `read:packages`, then:
+
+```
+npm install @bloomper/fgv-web-ui
+```
+
+**GitHub Actions:** give the job `permissions: packages: read`, and in the repository's package settings
+(Package settings → Manage Actions access) give the application's repository read access to this package. Then:
+
+```yaml
+- uses: actions/setup-node@v7
+  with:
+    node-version-file: '.nvmrc'
+    cache: 'npm'
+    registry-url: 'https://npm.pkg.github.com'
+    scope: '@bloomper'
+- run: npm ci
+  env:
+    NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+```
+
+**Docker:** pass the token as a build secret, never as a build argument (arguments end up in the image history):
+
+```dockerfile
+COPY package.json package-lock.json .npmrc ./
+RUN --mount=type=secret,id=npm_token,env=NODE_AUTH_TOKEN npm ci
+```
+
+```yaml
+- uses: docker/build-push-action@v7
+  with:
+    secrets: |
+      npm_token=${{ secrets.GITHUB_TOKEN }}
+```
+
+### 2. Styles
+
+`src/app/globals.css` keeps only what is the application's own:
+
+```css
+@import "tailwindcss";
+@import "@bloomper/fgv-web-ui/styles.css";
+
+/* The application's own additions, e.g. Spexipedia's prose-wiki */
+```
+
+`styles.css` points Tailwind at the package's compiled components itself (`@source`), so their classes are generated.
+Keep loading Geist and Geist Mono with `next/font/google` as `--font-geist-sans` and `--font-geist-mono`.
+
+### 3. Messages
+
+In `src/i18n/request.ts`:
+
+```ts
+import {withFgvMessages} from "@bloomper/fgv-web-ui/messages";
+
+export default getRequestConfig(async () => {
+    const locale = …;
+    return {locale, messages: withFgvMessages(locale, (await import(`../../messages/${locale}.json`)).default)};
+});
+```
+
+### 4. Shell
+
+Wrap the application in `FgvShellProvider` inside the next-intl provider, so the language menu and tracking reach the
+application:
+
+```tsx
+<FgvShellProvider changeLocale={changeLocale} track={track}>{children}</FgvShellProvider>
+```
+
+The header and sidebar:
+
+```tsx
+<SiteHeader applications={applications} actions={<>
+    <HeaderSearch/>
+    <LanguageToggle/>
+    <ModeToggle/>
+</>}/>
+
+<Sidebar collapsible="icon" className="top-(--header-height) h-[calc(100svh-var(--header-height))]!">
+    <SidebarBrand/>
+    <SidebarContent>
+        <NavMain items={main}/>
+        <NavSecondary items={secondary} className="mt-auto"/>
+    </SidebarContent>
+    <SidebarFooter><NavUser …/></SidebarFooter>
+</Sidebar>
+```
+
+`applications` comes from `resolveApplications("spexify", claims, process.env)` on the server. The error pages are one
+line each: `export default NotFoundPage;` in `app/not-found.tsx`, and the same for `forbidden.tsx`.
+
+Use the package's `ui/sidebar` (and the other components) rather than a local copy: the shell components and the
+application must share one `SidebarProvider`.
+
+### 5. Links
+
+Colour links with `text-link`, not `text-primary`. `primary` is a fill colour; in dark mode it is too dark for text.
+
+## Developing
+
+```
+npm install
+npm run typecheck
+npm test
+npm run build
+```
+
+To try a change in an application before releasing it: `npm run build && npm pack`, then
+`npm install ../fgv-web-ui/bloomper-fgv-web-ui-<version>.tgz` in the application.
+
+## Releasing
+
+1. Bump `version` in `package.json` (semver: a change an application must adapt to is a major version) and add the
+   changes to `CHANGELOG.md`.
+2. Commit, then tag with the same version and push the tag: `git tag v0.2.0 && git push origin v0.2.0`.
+3. The CI workflow typechecks, tests, builds and publishes it to GitHub Packages. It refuses a tag that does not match
+   `package.json`.
