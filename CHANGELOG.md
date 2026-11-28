@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.3.3
+
+- `PageHeader`'s description uses the page's width, like the page's other paragraphs, instead of being held to
+  `max-w-prose`; the short instructions it holds read better on one or two lines.
+
 ## 0.3.2
 
 - Prettier, with the same `.prettierrc` as the applications (2-space indentation, `printWidth` 120), and

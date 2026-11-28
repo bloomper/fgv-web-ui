@@ -32,7 +32,7 @@ export function Page({
  *
  * - `eyebrow`: a short line above the title, such as a link back to the list the page belongs to.
  * - `badges`: status beside the title (public, draft, archived), kept out of the heading itself.
- * - `description`: running text, held to a readable measure; line breaks in it are kept.
+ * - `description`: running text across the page's width, like the page's other paragraphs; line breaks in it are kept.
  */
 export function PageHeader({
   title,
@@ -57,9 +57,7 @@ export function PageHeader({
         </div>
         {actions && <div className="flex flex-wrap items-center gap-2">{actions}</div>}
       </div>
-      {description && (
-        <p className="text-muted-foreground max-w-prose text-sm text-pretty whitespace-pre-line">{description}</p>
-      )}
+      {description && <p className="text-muted-foreground text-sm text-pretty whitespace-pre-line">{description}</p>}
     </div>
   );
 }
