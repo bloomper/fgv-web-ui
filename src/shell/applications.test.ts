@@ -7,6 +7,12 @@ const env = {
   MEMBERSHIP_WEB_URL: "https://membership.example",
 };
 
+const allEnv = {
+  ...env,
+  SPEXGRAM_WEB_URL: "https://spexgram.example",
+  SPEXREGISTER_WEB_URL: "https://spexregister.example",
+};
+
 const claims = (...clients: string[]) => ({
   resource_access: Object.fromEntries(clients.map((client) => [client, { roles: ["USER"] }])),
 });
@@ -30,10 +36,25 @@ describe("resolveApplications", () => {
     expect(applications.map((application) => application.id)).toEqual(["membership", "spexify"]);
   });
 
-  it("opens Spexipedia and Spexgram through a silent login, without a trailing slash", () => {
-    const spexipedia = resolveApplications("spexify", claims("fgv-spexipedia"), env)[0];
+  it("opens Spexipedia, Spexgram and Medlemskap through a silent login, without a trailing slash", () => {
+    const applications = resolveApplications(
+      "spexify",
+      claims("fgv-spexipedia", "fgv-spexgram", "fgv-membership"),
+      allEnv
+    );
+    const url = (id: string) => applications.find((application) => application.id === id)?.url;
 
-    expect(spexipedia.url).toBe("https://spexipedia.example/api/auth/login?silent=1");
+    expect(url("spexipedia")).toBe("https://spexipedia.example/api/auth/login?silent=1");
+    expect(url("spexgram")).toBe("https://spexgram.example/api/auth/login?silent=1");
+    expect(url("membership")).toBe("https://membership.example/api/auth/login?silent=1");
+  });
+
+  it("opens an application without a visitors' page directly", () => {
+    const spexregister = resolveApplications("spexify", claims("fgv-spexregister"), allEnv).find(
+      (application) => application.id === "spexregister"
+    );
+
+    expect(spexregister?.url).toBe("https://spexregister.example");
   });
 
   it("lists every FGV application once", () => {

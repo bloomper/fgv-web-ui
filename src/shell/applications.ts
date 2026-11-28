@@ -31,10 +31,11 @@ export const APPLICATIONS: ReadonlyArray<{ id: ApplicationId; clientId: string; 
 ];
 
 /**
- * Spexipedia and Spexgram are open to visitors and never ask Keycloak on their own whether someone is logged in, so the
- * switcher opens them through a silent login that comes back to their start page either way.
+ * Spexipedia, Spexgram and Medlemskap show a page of their own to visitors, so a user who is logged in elsewhere could
+ * land on it instead of being let in. The switcher opens them through a silent login, which asks Keycloak whether the
+ * user is logged in and comes back to their start page either way.
  */
-const SILENT_LOGIN: ReadonlySet<ApplicationId> = new Set(["spexipedia", "spexgram"]);
+const SILENT_LOGIN: ReadonlySet<ApplicationId> = new Set(["spexipedia", "spexgram", "membership"]);
 
 /**
  * The applications the user can switch to, always in the same order: the current one, and every other one that has

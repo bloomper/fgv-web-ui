@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.3.4
+
+- The app switcher opens Medlemskap through a silent login, like Spexipedia and Spexgram: it shows visitors a page
+  of its own, so a user logged in to another FGV application could land there instead of being let in.
+
 ## 0.3.3
 
 - `PageHeader`'s description uses the page's width, like the page's other paragraphs, instead of being held to
