@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.4.0
+
+- `ServerPagination` (`shell/server-pagination`), from Medlemskap: the footer of a table or list the server pages, with
+  rows per page, the page and the first/previous/next/last buttons; the page and size travel in the address.
+- `pageOf`, `pageSizeOf` and `PAGE_SIZES` (`shell/pagination`) read them there, on the server too.
+- Its texts under `FgvUi`: `rowsPerPage`, `pageOf`, `page`, `firstPage`, `previousPage`, `nextPage`, `lastPage`.
+
 ## 0.3.4
 
 - The app switcher opens Medlemskap through a silent login, like Spexipedia and Spexgram: it shows visitors a page
