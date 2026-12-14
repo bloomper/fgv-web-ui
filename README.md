@@ -10,14 +10,14 @@ from one application's content stay in that application.
 
 ## What is in it
 
-| Import                              | What                                                                                                                                                                                                                                                         |
-| ----------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `@bloomper/fgv-web-ui/styles.css`   | Theme tokens (light and dark), base layer, `link-row` / `row-link`, header touch targets, print rules                                                                                                                                                        |
-| `@bloomper/fgv-web-ui/ui/<name>`    | The shadcn `base-vega` components: `button`, `dialog`, `sidebar`, `dropdown-menu`, …                                                                                                                                                                         |
-| `@bloomper/fgv-web-ui/shell/<name>` | The application shell: `site-header`, `app-switcher`, `applications`, `sidebar-parts`, `nav-main`, `toggles`, `page-header`, `dialogs`, `confirm-button`, `data-empty`, `status-pages`, `logo`, `logo-text`, `logo-home`, `theme-provider`, `shell-provider` |
-| `@bloomper/fgv-web-ui/messages`     | `withFgvMessages(locale, messages)`, which adds the shell's texts under `FgvUi`                                                                                                                                                                              |
-| `@bloomper/fgv-web-ui/utils`        | `cn`                                                                                                                                                                                                                                                         |
-| `@bloomper/fgv-web-ui/hooks/<name>` | `use-is-client`, `use-mobile`                                                                                                                                                                                                                                |
+| Import                              | What                                                                                                                                                                                                                                                                                            |
+| ----------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `@bloomper/fgv-web-ui/styles.css`   | Theme tokens (light and dark), base layer, `link-row` / `row-link`, header touch targets, print rules                                                                                                                                                                                           |
+| `@bloomper/fgv-web-ui/ui/<name>`    | The shadcn `base-vega` components: `button`, `dialog`, `sidebar`, `dropdown-menu`, …                                                                                                                                                                                                            |
+| `@bloomper/fgv-web-ui/shell/<name>` | The application shell: `site-header`, `app-switcher`, `applications`, `sidebar-parts`, `nav-main`, `toggles`, `page-header`, `dialogs`, `confirm-button`, `data-empty`, `server-pagination`, `pagination`, `status-pages`, `logo`, `logo-text`, `logo-home`, `theme-provider`, `shell-provider` |
+| `@bloomper/fgv-web-ui/messages`     | `withFgvMessages(locale, messages)`, which adds the shell's texts under `FgvUi`                                                                                                                                                                                                                 |
+| `@bloomper/fgv-web-ui/utils`        | `cn`                                                                                                                                                                                                                                                                                            |
+| `@bloomper/fgv-web-ui/hooks/<name>` | `use-is-client`, `use-mobile`                                                                                                                                                                                                                                                                   |
 
 ## Using it in an application
 
@@ -152,13 +152,21 @@ Ask before anything hard to take back, always with an alert dialog:
 
 A dialog with content of its own (a form, a list of what will change) uses `ui/alert-dialog` directly.
 
-### 7. Favicons
+### 7. Lists the server pages
+
+A table or list whose pages the server fetches ends with `<ServerPagination page pageSize pages? hasNext?/>`
+(`shell/server-pagination`): rows per page, "Sida 2 av 4" and the first, previous, next and last buttons, looking like
+the applications' `DataTable`. The page and the size travel in the address (`?page=2&size=25`); the page reads them
+with `pageOf(page)` and `pageSizeOf(size, fallback)` from `shell/pagination`. Without `pages` (the server does not say
+how many there are) give `hasNext`, and the last-page button is left out.
+
+### 8. Favicons
 
 `icons/<application>/` in this repository holds each application's `icon.svg`, `favicon.ico` and `apple-icon.png`:
 the application's switcher icon in white on the brand blue. Copy them to the application's `src/app/`. They are
 generated by `node scripts/app-icons.mjs`; change `APPLICATION_ICONS` and the script together.
 
-### 8. The brand colour on the page
+### 9. The brand colour on the page
 
 Anything drawn in the brand colour on the page background (links, labels, an active icon) is `text-link`, never
 `text-primary`: `primary` is a fill colour (buttons, the app tile, badges), and in dark mode it is too dark to read on
@@ -168,7 +176,7 @@ by their colour, not underlined. In an application's own CSS, use `var(--link)`.
 An application's own CSS uses the theme's variables, which ESLint's CSS rules cannot see in the imported package:
 give `css/no-invalid-properties` the option `{ allowUnknownVariables: true }`.
 
-### 9. Tests
+### 10. Tests
 
 Vitest loads packages in `node_modules` without its mocks. If the application mocks `next-intl` (or anything else the
 shell uses) in its setup file, inline the package so the mock reaches it:

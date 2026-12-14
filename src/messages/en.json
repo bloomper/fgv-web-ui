@@ -22,6 +22,13 @@
   "confirm": "Confirm",
   "search": "Search",
   "noMatches": "Nothing matches",
+  "rowsPerPage": "Rows per page",
+  "pageOf": "Page {page} of {pages}",
+  "page": "Page {page}",
+  "firstPage": "First page",
+  "previousPage": "Previous page",
+  "nextPage": "Next page",
+  "lastPage": "Last page",
   "applications": {
     "membership": "Membership",
     "spexipedia": "Spexipedia",
