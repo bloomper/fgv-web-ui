@@ -22,6 +22,8 @@
   "confirm": "Bekräfta",
   "search": "Sök",
   "noMatches": "Inget matchar",
+  "selected": "{count, plural, =1 {# vald} other {# valda}}",
+  "resetFilters": "Återställ filter",
   "rowsPerPage": "Rader per sida",
   "pageOf": "Sida {page} av {pages}",
   "page": "Sida {page}",

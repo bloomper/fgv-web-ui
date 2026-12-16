@@ -5,6 +5,10 @@ import { Empty, EmptyContent, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTi
 
 /**
  * Shown when a list has nothing to show. Say why it is empty and, in `children`, offer what to do about it.
+ *
+ * It fills the rest of the page and sits in the middle of it, across and down, as long as its parent is a flex column
+ * that fills the page: put it straight in the `Page` (or in a `flex flex-1 flex-col` that is), not in a `space-y-*`
+ * block, where it would hug the top.
  */
 export function DataEmpty({
   title,

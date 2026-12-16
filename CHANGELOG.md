@@ -1,5 +1,20 @@
 # Changelog
 
+## 0.5.0
+
+The filters, tabs and chips every application had a copy of, so they look the same everywhere (`h-8` controls and
+`text-sm` labels):
+
+- `DataFilter` (`shell/data-filter`): the multi-select filter in a popover. Its texts are now under `FgvUi`
+  (`selected`, `search`, `resetFilters`) instead of the application's `Common`.
+- `FilterBar`, `FilterSearch`, `FilterSelect`, `FilterToggle`, `FilterChoice` and `FilterReset` (`shell/url-filters`),
+  from Spexarkiv: filters that travel in the address, for lists the server filters and pages.
+- `LinkTabs` and `LinkSegments` (`shell/link-tabs`): underlined tabs and a two- or three-way switch, as links.
+- `chipVariants`, `LinkChip` and `LinkChips` (`shell/chips`): filter chips, `text-sm`, filled while chosen.
+- `useServerState` (`hooks/use-server-state`), which `FilterSearch` uses.
+- `Page` and `DataEmpty` say how they are used: a page takes the whole width (no `max-w-*` on the frame), and an empty
+  list's `DataEmpty` goes straight in the page, so it sits in the middle of it.
+
 ## 0.4.0
 
 - `ServerPagination` (`shell/server-pagination`), from Medlemskap: the footer of a table or list the server pages, with
