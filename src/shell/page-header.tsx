@@ -6,6 +6,10 @@ import { cn } from "../lib/utils.js";
  * the sections. Data pages (lists, tables, forms) keep them close (`gap-4`); content pages (articles, a spex, a
  * profile) give them room (`gap-6`). Put the `PageHeader` first. A page's `loading.tsx` uses the same frame, so the
  * skeleton sits where the page will.
+ *
+ * Every page uses the whole width beside the sidebar, on a desktop too: give the frame no `max-w-*`. What reads badly
+ * that wide holds itself in (a form `max-w-2xl`, running text `max-w-prose`), so the title, actions, filters, lists and
+ * an empty list's `DataEmpty` keep to the same edges on every page and in every application.
  */
 export function Page({
   variant = "data",

@@ -22,6 +22,8 @@
   "confirm": "Confirm",
   "search": "Search",
   "noMatches": "Nothing matches",
+  "selected": "{count} selected",
+  "resetFilters": "Reset filters",
   "rowsPerPage": "Rows per page",
   "pageOf": "Page {page} of {pages}",
   "page": "Page {page}",
