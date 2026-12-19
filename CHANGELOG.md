@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.6.0
+
+- `useScrollEnds` (`hooks/use-scroll-ends`): whether a row that scrolls sideways can go further back or on, so its
+  arrows can be greyed out at the ends. For the album shelves of Spexify and the video rows of Spexflix.
+
 ## 0.5.0
 
 The filters, tabs and chips every application had a copy of, so they look the same everywhere (`h-8` controls and
