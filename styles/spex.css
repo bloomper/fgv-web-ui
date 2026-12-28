@@ -261,8 +261,8 @@
 /* --- The curtain --------------------------------------------------------------------------------------------------- */
 
 :root.spex [data-site-header] {
-  border-bottom-color: transparent;
-  background-image: repeating-linear-gradient(
+  /* One fold is as wide as one scallop, so the creases meet the points between them */
+  --spex-folds: repeating-linear-gradient(
     90deg,
     oklch(0 0 0 / 22%) 0,
     transparent 14px,
@@ -270,22 +270,27 @@
     transparent 32px,
     oklch(0 0 0 / 22%) 44px
   );
+
+  border-bottom-color: transparent;
+  background-image: var(--spex-folds);
 }
 
-/* The valance: scallops with a gold fringe, hanging over the page's top padding */
+/* The valance, hanging over the page's top padding: a gold fringe, and on it the curtain's own cloth, cut in scallops
+   so its folds run on to the edge */
+:root.spex [data-site-header]::before,
 :root.spex [data-site-header]::after {
   content: "";
   position: absolute;
   inset: 100% 0 auto;
   height: var(--spex-valance);
   pointer-events: none;
-  background: radial-gradient(
-      ellipse 22px 18px at 50% 0,
-      var(--spex-curtain) 0 96%,
-      var(--spex-gold) 97% 116%,
-      transparent 118%
-    )
-    0 0 / 44px 100% repeat-x;
+}
+:root.spex [data-site-header]::before {
+  background: radial-gradient(ellipse 25.5px 21px at 50% 0, var(--spex-gold) 98%, transparent) 0 0 / 44px 100% repeat-x;
+}
+:root.spex [data-site-header]::after {
+  background: var(--spex-folds) var(--spex-curtain);
+  mask: radial-gradient(ellipse 21.5px 17.5px at 50% 0, black 97%, transparent) 0 0 / 44px 100% repeat-x;
 }
 
 /* Room for the valance: above the page, in the sidebar, and in a bar that sticks under the header */
@@ -301,11 +306,6 @@
 
 /* --- The call sheet ------------------------------------------------------------------------------------------------ */
 
-:root.spex :is([data-slot="sidebar-inner"], [data-slot="sidebar"][data-mobile="true"]) {
-  background-image:
-    linear-gradient(90deg, transparent 0 9px, oklch(0.6 0.19 22 / 45%) 9px 10px, transparent 10px),
-    repeating-linear-gradient(transparent 0 31px, oklch(0.5 0.1 250 / 16%) 31px 32px);
-}
 :root.spex [data-slot="sidebar-menu-button"][data-active="true"] {
   border-radius: 225px 12px 255px 12px / 12px 255px 12px 225px;
   background-color: var(--sidebar-primary);
