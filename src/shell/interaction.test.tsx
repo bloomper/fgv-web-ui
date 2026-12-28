@@ -12,13 +12,15 @@ import { FgvShellProvider } from "./shell-provider.js";
 import { LanguageToggle, ModeToggle } from "./toggles.js";
 import { ConfirmButton } from "./confirm-button.js";
 import { type Dialogs, DialogsProvider, useDialogs } from "./dialogs.js";
+import { SPEX_THEMES } from "./themes.js";
 import { Page, PageHeader } from "./page-header.js";
 
 const sv = fgvMessages.sv;
 const setTheme = vi.hoisted(() => vi.fn());
+let theme: string | undefined;
 let pathname = "/";
 
-vi.mock("next-themes", () => ({ useTheme: () => ({ setTheme }) }));
+vi.mock("next-themes", () => ({ useTheme: () => ({ theme, setTheme }) }));
 vi.mock("next/navigation", () => ({ usePathname: () => pathname }));
 vi.mock("next/link", () => ({
   default: ({ children, href, ...props }: { children?: ReactNode; href: string }) => (
@@ -51,6 +53,7 @@ const withShell = (children: ReactNode) => (
 beforeEach(() => {
   vi.clearAllMocks();
   pathname = "/";
+  theme = undefined;
 });
 
 afterEach(cleanup);
@@ -80,6 +83,22 @@ describe("the header toggles", () => {
     const group = await screen.findByRole("group", { name: sv.spexThemes });
     const chosen = within(group).getByRole("menuitem", { name: sv.themes["spex-poster"] });
     expect(chosen.getAttribute("aria-current")).toBe("true");
+  });
+
+  it("shows the chosen spex theme's own icon on the button", () => {
+    const icons = SPEX_THEMES.map((name) => {
+      theme = name;
+      const { unmount } = render(withShell(<ModeToggle />));
+      const shown = screen.getByRole("button", { name: sv.toggleTheme }).querySelectorAll("svg");
+      const icon = shown[0].innerHTML;
+
+      // Only its own: the sun or the moon would lie on top of it
+      expect(shown).toHaveLength(1);
+      unmount();
+      return icon;
+    });
+
+    expect(new Set(icons).size).toBe(SPEX_THEMES.length);
   });
 
   it("remembers the surprise, and sets the day's theme", async () => {

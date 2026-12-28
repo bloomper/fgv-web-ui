@@ -6,7 +6,6 @@ import {
   Check,
   Crown,
   Dices,
-  Drama,
   Film,
   Languages,
   type LucideIcon,
@@ -30,9 +29,10 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "../ui/dropdown-menu.js";
+import { useIsClient } from "../hooks/use-is-client.js";
 import { SE, US } from "./flags.js";
 import { useFgvShell } from "./shell-provider.js";
-import { rememberTheme, resolveTheme, SPEX_THEMES, type ThemeChoice, themeFromCookies } from "./themes.js";
+import { isSpexTheme, rememberTheme, resolveTheme, SPEX_THEMES, type ThemeChoice, themeFromCookies } from "./themes.js";
 
 const THEME_ICONS: Record<ThemeChoice, LucideIcon> = {
   light: Sun,
@@ -84,7 +84,10 @@ function ThemeItems({
  * it follows the user between them and to the login page.
  */
 export function ModeToggle() {
-  const { setTheme } = useTheme();
+  const { theme, setTheme } = useTheme();
+  // The server does not know the theme. With "surprise" it is the icon of the day's theme
+  const isClient = useIsClient();
+  const SpexIcon = isClient && isSpexTheme(theme) ? THEME_ICONS[theme] : null;
   const { track } = useFgvShell();
   const t = useTranslations("FgvUi");
 
@@ -109,9 +112,14 @@ export function ModeToggle() {
           />
         }
       >
-        <Sun className="h-[1.2rem] w-[1.2rem] scale-100 rotate-0 transition-all dark:scale-0 dark:-rotate-90" />
-        <Moon className="spex:scale-0 absolute h-[1.2rem] w-[1.2rem] scale-0 rotate-90 transition-all dark:scale-100 dark:rotate-0" />
-        <Drama className="spex:scale-100 spex:rotate-0 absolute h-[1.2rem] w-[1.2rem] scale-0 -rotate-90 transition-all" />
+        {SpexIcon ? (
+          <SpexIcon className="h-[1.2rem] w-[1.2rem]" />
+        ) : (
+          <>
+            <Sun className="h-[1.2rem] w-[1.2rem] scale-100 rotate-0 transition-all dark:scale-0 dark:-rotate-90" />
+            <Moon className="absolute h-[1.2rem] w-[1.2rem] scale-0 rotate-90 transition-all dark:scale-100 dark:rotate-0" />
+          </>
+        )}
         <span className="sr-only">{t("toggleTheme")}</span>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end">
