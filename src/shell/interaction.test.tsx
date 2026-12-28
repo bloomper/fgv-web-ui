@@ -60,11 +60,21 @@ describe("the header toggles", () => {
     render(withShell(<ModeToggle />));
 
     await userEvent.click(screen.getByRole("button", { name: sv.toggleTheme }));
-    await userEvent.click(await screen.findByRole("menuitem", { name: sv.themeDark }));
+    await userEvent.click(await screen.findByRole("menuitem", { name: sv.themes.dark }));
 
     expect(setTheme).toHaveBeenCalledWith("dark");
     expect(document.cookie).toContain("theme=dark");
     expect(track).toHaveBeenCalledWith("theme-change", { theme: "dark" });
+  });
+
+  it("offers the spex theme", async () => {
+    render(withShell(<ModeToggle />));
+
+    await userEvent.click(screen.getByRole("button", { name: sv.toggleTheme }));
+    await userEvent.click(await screen.findByRole("menuitem", { name: sv.themes.spex }));
+
+    expect(setTheme).toHaveBeenCalledWith("spex");
+    expect(document.cookie).toContain("theme=spex");
   });
 
   it("changes the language through the application and counts the change", async () => {

@@ -1,19 +1,21 @@
 "use client";
 
 import * as React from "react";
-import { Languages, Moon, Sun } from "lucide-react";
+import { Drama, Languages, type LucideIcon, Monitor, Moon, Sun } from "lucide-react";
 import { useTheme } from "next-themes";
 import { useLocale, useTranslations } from "next-intl";
 import { Button } from "../ui/button.js";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "../ui/dropdown-menu.js";
 import { SE, US } from "./flags.js";
 import { useFgvShell } from "./shell-provider.js";
+import { rememberTheme, type ThemeChoice, THEMES } from "./themes.js";
 
-type Theme = "light" | "dark" | "system";
+const THEME_ICONS: Record<ThemeChoice, LucideIcon> = { light: Sun, dark: Moon, spex: Drama, system: Monitor };
+const CHOICES: ReadonlyArray<ThemeChoice> = [...THEMES.map((theme) => theme.name), "system"];
 
 /**
- * The theme menu in the header. The choice is also kept in the `theme` cookie, so the server can render the right
- * theme on the next visit.
+ * The theme menu in the header. The choice is also kept in the `theme` cookie, which the FGV applications share, so
+ * it follows the user between them and to the login page.
  */
 export function ModeToggle() {
   const { setTheme } = useTheme();
@@ -24,9 +26,9 @@ export function ModeToggle() {
     return null;
   }
 
-  const choose = (value: Theme) => {
+  const choose = (value: ThemeChoice) => {
     setTheme(value);
-    document.cookie = `theme=${encodeURIComponent(value)}; Path=/; Max-Age=31536000; SameSite=Lax`;
+    rememberTheme(value);
     track?.("theme-change", { theme: value });
   };
 
@@ -42,13 +44,24 @@ export function ModeToggle() {
         }
       >
         <Sun className="h-[1.2rem] w-[1.2rem] scale-100 rotate-0 transition-all dark:scale-0 dark:-rotate-90" />
-        <Moon className="absolute h-[1.2rem] w-[1.2rem] scale-0 rotate-90 transition-all dark:scale-100 dark:rotate-0" />
+        <Moon className="spex:scale-0 absolute h-[1.2rem] w-[1.2rem] scale-0 rotate-90 transition-all dark:scale-100 dark:rotate-0" />
+        <Drama className="spex:scale-100 spex:rotate-0 absolute h-[1.2rem] w-[1.2rem] scale-0 -rotate-90 transition-all" />
         <span className="sr-only">{t("toggleTheme")}</span>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end">
-        <DropdownMenuItem onClick={() => choose("light")}>{t("themeLight")}</DropdownMenuItem>
-        <DropdownMenuItem onClick={() => choose("dark")}>{t("themeDark")}</DropdownMenuItem>
-        <DropdownMenuItem onClick={() => choose("system")}>{t("themeSystem")}</DropdownMenuItem>
+        {CHOICES.map((value) => {
+          const Icon = THEME_ICONS[value];
+
+          return (
+            <DropdownMenuItem
+              key={value}
+              onClick={() => choose(value)}
+            >
+              <Icon aria-hidden="true" />
+              {t(`themes.${value}`)}
+            </DropdownMenuItem>
+          );
+        })}
       </DropdownMenuContent>
     </DropdownMenu>
   );

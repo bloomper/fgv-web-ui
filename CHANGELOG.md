@@ -1,5 +1,18 @@
 # Changelog
 
+## Unreleased
+
+- The **spex theme**, a fourth choice in the theme menu: the page as a stage, with a curtain for a header, the sidebar as
+  a call sheet, text on paper, and doodles behind it all (`styles/spex.css`, `shell/spex-decor`). `ThemeProvider` and
+  `SiteHeader` bring it; an application only has to install the version.
+- Themes are a list (`shell/themes`: `THEMES`). `themeBase(theme)` gives the light or dark one a theme is based on, for
+  what knows only those: applications use it for the theme they send to Keycloak when logging in and out.
+- The theme follows the user between the applications: its cookie is set on the domain above the application's own
+  (`fgv.nu`), read before the first paint and when the user comes back to a tab.
+- The theme menu shows an icon for each theme. Its texts moved to `FgvUi.themes` (were `themeLight`, `themeDark` and
+  `themeSystem`).
+- Tailwind variant `spex:`. `dark:` applies in the spex theme too, except on its paper.
+
 ## 0.6.0
 
 - `useScrollEnds` (`hooks/use-scroll-ends`): whether a row that scrolls sideways can go further back or on, so its

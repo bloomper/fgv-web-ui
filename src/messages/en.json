@@ -4,9 +4,12 @@
   "showMenu": "Show menu",
   "hideMenu": "Hide menu",
   "toggleTheme": "Change theme",
-  "themeLight": "Light",
-  "themeDark": "Dark",
-  "themeSystem": "System",
+  "themes": {
+    "light": "Light",
+    "dark": "Dark",
+    "spex": "Spex",
+    "system": "System"
+  },
   "toggleLanguage": "Change language",
   "noDataHeading": "No data found",
   "noDataDescription": "There is nothing to show right now. Try again later.",

@@ -4,9 +4,12 @@
   "showMenu": "Visa menyn",
   "hideMenu": "Dölj menyn",
   "toggleTheme": "Byt tema",
-  "themeLight": "Ljust",
-  "themeDark": "Mörkt",
-  "themeSystem": "System",
+  "themes": {
+    "light": "Ljust",
+    "dark": "Mörkt",
+    "spex": "Spex",
+    "system": "System"
+  },
   "toggleLanguage": "Byt språk",
   "noDataHeading": "Ingen data hittades",
   "noDataDescription": "Det finns inget att visa just nu. Försök igen senare.",
