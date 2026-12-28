@@ -1,0 +1,97 @@
+/* Tusen och en natt: a midnight sky over turquoise and gold. */
+@font-face {
+  font-family: "Aladin";
+  src: url("../fonts/aladin-latin-ext.woff2") format("woff2");
+  font-display: swap;
+  size-adjust: 116%;
+  unicode-range:
+    U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1E00-1E9F, U+1EF2-1EFF, U+20A0-20AB, U+20AD-20C0,
+    U+2C60-2C7F;
+}
+
+@font-face {
+  font-family: "Aladin";
+  src: url("../fonts/aladin-latin.woff2") format("woff2");
+  font-display: swap;
+  size-adjust: 116%;
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193,
+    U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+:root.spex-nights {
+  color-scheme: dark !important;
+
+  --spex-display: "Aladin", serif;
+  --spex-edge: 26px;
+  --spex-edge-width: 56px;
+  --spex-edge-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='26'%3E%3Cpath d='M0-2h56v4C52 14 34 11 28 24 22 11 4 14 0 2Z' fill='%230a4f58' stroke='%23f2ca66' stroke-width='2'/%3E%3Ccircle cx='28' cy='9' r='2.5' fill='%23f2ca66'/%3E%3C/svg%3E");
+  --spex-doodle: #f2ca66;
+  --spex-on-primary-panel: #0a5a61;
+  --spex-button-radius: 1rem 0.25rem;
+  --spex-button-shadow: 0 0 0 1px rgb(242 202 102 / 45%);
+  --spex-active-radius: 1rem 0.25rem;
+  --spex-title-shadow: 0 0 18px rgb(242 202 102 / 45%);
+
+  --background: #0e1538;
+  --foreground: #f5edd8;
+  --card: #19235c;
+  --card-foreground: #f5edd8;
+  --popover: #19235c;
+  --popover-foreground: #f5edd8;
+  --primary: #0c757d;
+  --primary-foreground: #ffffff;
+  --link: #f2ca66;
+  --secondary: #33449a;
+  --secondary-foreground: #ffffff;
+  --muted: #222e70;
+  --muted-foreground: #c0c8ec;
+  --accent: #2b3a86;
+  --accent-foreground: #ffffff;
+  --destructive: #ff9c8f;
+  --border: rgb(242 202 102 / 38%);
+  --input: rgb(242 202 102 / 55%);
+  --ring: #f2ca66;
+  --radius: 1rem;
+  --sidebar: #131b4a;
+  --sidebar-foreground: #f5edd8;
+  --sidebar-primary: #f2ca66;
+  --sidebar-primary-foreground: #0e1538;
+  --sidebar-accent: #2b3a86;
+  --sidebar-border: rgb(242 202 102 / 35%);
+  --sidebar-accent-foreground: #f5edd8;
+  --sidebar-ring: #f5edd8;
+}
+
+:root.spex-nights [data-site-header] {
+  --background: #0a4f58;
+  --foreground: #fdf6e3;
+  --primary: #f2ca66;
+  --primary-foreground: #0e1538;
+  --muted: #073d44;
+  --muted-foreground: #cfe6e4;
+  --accent: #07393f;
+  --accent-foreground: #fdf6e3;
+  --border: rgb(242 202 102 / 60%);
+  --input: rgb(242 202 102 / 60%);
+  --ring: #fdf6e3;
+}
+
+/* Stars, and a glow at the horizon */
+:root.spex-nights body {
+  background-image:
+    radial-gradient(circle at 20px 30px, rgb(255 255 255 / 45%) 1px, transparent 1.6px),
+    radial-gradient(circle at 150px 110px, rgb(242 202 102 / 45%) 1.2px, transparent 2px),
+    radial-gradient(circle at 90px 190px, rgb(255 255 255 / 35%) 0.8px, transparent 1.4px),
+    linear-gradient(transparent 55%, rgb(12 117 125 / 38%));
+  background-size:
+    220px 220px,
+    260px 240px,
+    190px 230px,
+    100% 100%;
+  background-attachment: fixed;
+}
+/* Eight-pointed tiles on the header, too faint to disturb */
+:root.spex-nights [data-site-header] {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' fill='none' stroke='%23f2ca66' stroke-opacity='.14'%3E%3Cpath d='M14 14h28v28H14ZM28 8l20 20-20 20L8 28Z'/%3E%3C/svg%3E");
+}

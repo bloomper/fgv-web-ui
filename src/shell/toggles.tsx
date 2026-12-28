@@ -1,17 +1,83 @@
 "use client";
 
 import * as React from "react";
-import { Drama, Languages, type LucideIcon, Monitor, Moon, Sun } from "lucide-react";
+import {
+  Beer,
+  Check,
+  Crown,
+  Dices,
+  Drama,
+  Film,
+  Languages,
+  type LucideIcon,
+  Megaphone,
+  Monitor,
+  Moon,
+  MoonStar,
+  PencilLine,
+  Sun,
+  Theater,
+} from "lucide-react";
 import { useTheme } from "next-themes";
 import { useLocale, useTranslations } from "next-intl";
 import { Button } from "../ui/button.js";
-import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "../ui/dropdown-menu.js";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuGroup,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from "../ui/dropdown-menu.js";
 import { SE, US } from "./flags.js";
 import { useFgvShell } from "./shell-provider.js";
-import { rememberTheme, type ThemeChoice, THEMES } from "./themes.js";
+import { rememberTheme, resolveTheme, SPEX_THEMES, type ThemeChoice, themeFromCookies } from "./themes.js";
 
-const THEME_ICONS: Record<ThemeChoice, LucideIcon> = { light: Sun, dark: Moon, spex: Drama, system: Monitor };
-const CHOICES: ReadonlyArray<ThemeChoice> = [...THEMES.map((theme) => theme.name), "system"];
+const THEME_ICONS: Record<ThemeChoice, LucideIcon> = {
+  light: Sun,
+  dark: Moon,
+  system: Monitor,
+  "spex-curtain": Theater,
+  "spex-poster": Megaphone,
+  "spex-silent": Film,
+  "spex-nights": MoonStar,
+  "spex-royal": Crown,
+  "spex-western": Beer,
+  "spex-script": PencilLine,
+  surprise: Dices,
+};
+const PLAIN: ReadonlyArray<ThemeChoice> = ["light", "dark", "system"];
+const PLAYFUL: ReadonlyArray<ThemeChoice> = [...SPEX_THEMES, "surprise"];
+
+/** Rendered when the menu opens, so it reads the choice as it is then. */
+function ThemeItems({
+  choices,
+  choose,
+}: {
+  choices: ReadonlyArray<ThemeChoice>;
+  choose: (value: ThemeChoice) => void;
+}) {
+  const t = useTranslations("FgvUi");
+  const { theme } = useTheme();
+  const current = themeFromCookies(document.cookie) ?? theme;
+
+  return choices.map((value) => {
+    const Icon = THEME_ICONS[value];
+
+    return (
+      <DropdownMenuItem
+        key={value}
+        aria-current={value === current ? "true" : undefined}
+        onClick={() => choose(value)}
+      >
+        <Icon aria-hidden="true" />
+        <span className="flex-1">{t(`themes.${value}`)}</span>
+        {value === current && <Check aria-hidden="true" />}
+      </DropdownMenuItem>
+    );
+  });
+}
 
 /**
  * The theme menu in the header. The choice is also kept in the `theme` cookie, which the FGV applications share, so
@@ -27,7 +93,7 @@ export function ModeToggle() {
   }
 
   const choose = (value: ThemeChoice) => {
-    setTheme(value);
+    setTheme(resolveTheme(value));
     rememberTheme(value);
     track?.("theme-change", { theme: value });
   };
@@ -49,19 +115,18 @@ export function ModeToggle() {
         <span className="sr-only">{t("toggleTheme")}</span>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end">
-        {CHOICES.map((value) => {
-          const Icon = THEME_ICONS[value];
-
-          return (
-            <DropdownMenuItem
-              key={value}
-              onClick={() => choose(value)}
-            >
-              <Icon aria-hidden="true" />
-              {t(`themes.${value}`)}
-            </DropdownMenuItem>
-          );
-        })}
+        <ThemeItems
+          choices={PLAIN}
+          choose={choose}
+        />
+        <DropdownMenuSeparator />
+        <DropdownMenuGroup>
+          <DropdownMenuLabel>{t("spexThemes")}</DropdownMenuLabel>
+          <ThemeItems
+            choices={PLAYFUL}
+            choose={choose}
+          />
+        </DropdownMenuGroup>
       </DropdownMenuContent>
     </DropdownMenu>
   );

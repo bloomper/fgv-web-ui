@@ -1,28 +1,54 @@
 /**
- * The themes every FGV application offers, in the order the theme menu lists them (it adds "system" last).
+ * The themes every FGV application offers, in the order the theme menu lists them.
  *
  * `base` says whether a theme is a light or a dark one, for what only knows those two: the toasts, Keycloak's login
- * page. To add a theme: an entry here, its icon in `toggles.tsx`, its name in `messages/` (`themes.<name>`), and a
- * stylesheet in `styles/` with its tokens under `:root.<name>`.
+ * page. The playful ones are called `spex-…`; the menu keeps them in a group of their own, and `styles/spex/base.css`
+ * goes by the name. To add one: an entry here, its icon in `toggles.tsx`, its name in `messages/` (`themes.<name>`),
+ * its doodles in `spex-doodles.tsx`, and `styles/spex/<name>.css`, imported by `fgv.css`.
  */
 export const THEMES = [
   { name: "light", base: "light" },
   { name: "dark", base: "dark" },
-  { name: "spex", base: "dark" },
+  { name: "spex-curtain", base: "dark" },
+  { name: "spex-poster", base: "light" },
+  { name: "spex-silent", base: "dark" },
+  { name: "spex-nights", base: "dark" },
+  { name: "spex-royal", base: "light" },
+  { name: "spex-western", base: "light" },
+  { name: "spex-script", base: "light" },
 ] as const;
 
 export type ThemeName = (typeof THEMES)[number]["name"];
-export type ThemeChoice = ThemeName | "system";
+export type SpexThemeName = Extract<ThemeName, `spex-${string}`>;
+/** What a user can choose: a theme, the device's light or dark one, or a new spex theme every day. */
+export type ThemeChoice = ThemeName | "system" | "surprise";
 
 export const THEME_COOKIE = "theme";
 
+export function isSpexTheme(value: unknown): value is SpexThemeName {
+  return typeof value === "string" && value.startsWith("spex-") && THEMES.some((theme) => theme.name === value);
+}
+
+export const SPEX_THEMES: ReadonlyArray<SpexThemeName> = THEMES.map((theme) => theme.name).filter(isSpexTheme);
+
 export function isThemeChoice(value: unknown): value is ThemeChoice {
-  return value === "system" || THEMES.some((theme) => theme.name === value);
+  return value === "system" || value === "surprise" || THEMES.some((theme) => theme.name === value);
+}
+
+/** The theme a choice stands for: itself, or for "surprise" the day's spex theme, the same in every application. */
+export function resolveTheme(choice: ThemeChoice, now: number = Date.now()): ThemeName | "system" {
+  // ThemeProvider's inline script does the same sum
+  return choice === "surprise" ? SPEX_THEMES[Math.floor(now / 86_400_000) % SPEX_THEMES.length] : choice;
 }
 
 /** The choice as light, dark or system, for what knows no other themes; undefined when it is not a theme. */
 export function themeBase(value: string | null | undefined): "light" | "dark" | "system" | undefined {
-  return value === "system" ? value : THEMES.find((theme) => theme.name === value)?.base;
+  if (!isThemeChoice(value)) {
+    return undefined;
+  }
+  const name = resolveTheme(value);
+
+  return name === "system" ? name : THEMES.find((theme) => theme.name === name)?.base;
 }
 
 /**
@@ -38,7 +64,7 @@ export function themeCookieDomain(hostname: string): string | undefined {
     : labels.slice(1).join(".");
 }
 
-/** The theme in a cookie header. The last one counts: a cookie of the application's own, from before, comes first. */
+/** The choice in a cookie header. The last one counts: a cookie of the application's own, from before, comes first. */
 export function themeFromCookies(cookies: string): ThemeChoice | undefined {
   const value = cookies
     .split(/;\s*/)

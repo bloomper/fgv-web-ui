@@ -1,0 +1,102 @@
+/* Vilda västern: sun-bleached sand, timber, leather, and Wanted posters. */
+@font-face {
+  font-family: "Rye";
+  src: url("../fonts/rye-latin-ext.woff2") format("woff2");
+  font-display: swap;
+  unicode-range:
+    U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1E00-1E9F, U+1EF2-1EFF, U+20A0-20AB, U+20AD-20C0,
+    U+2C60-2C7F;
+}
+
+@font-face {
+  font-family: "Rye";
+  src: url("../fonts/rye-latin.woff2") format("woff2");
+  font-display: swap;
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193,
+    U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+:root.spex-western {
+  color-scheme: light !important;
+
+  --spex-display: "Rye", serif;
+  --spex-edge: 20px;
+  --spex-edge-width: 11px;
+  --spex-edge-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='11' height='20'%3E%3Cpath d='M0 0h11v4H0Z' fill='%237a4a22'/%3E%3Cpath d='M1.5 3h8v12l-4 5-4-5Z' fill='%23a8703a'/%3E%3C/svg%3E");
+  --spex-doodle: #7a3c12;
+  --spex-on-primary-panel: #9a3b12;
+  --spex-button-radius: 3px 5px 2px 6px;
+  --spex-button-shadow: 2px 3px 0 rgb(51 32 15 / 55%);
+  --spex-active-radius: 3px 8px 4px 6px;
+  --spex-title-shadow: 2px 2px 0 #f9eed3;
+
+  --background: #ecd6ac;
+  --foreground: #33200f;
+  --card: #f9eed3;
+  --card-foreground: #33200f;
+  --popover: #f9eed3;
+  --popover-foreground: #33200f;
+  --primary: #9a3b12;
+  --primary-foreground: #fff4de;
+  --link: #85300b;
+  --secondary: #5f3b1c;
+  --secondary-foreground: #fff4de;
+  --muted: #e0c592;
+  --muted-foreground: #59401f;
+  --accent: #e5c584;
+  --accent-foreground: #33200f;
+  --destructive: #9e1c1c;
+  --border: rgb(80 46 18 / 48%);
+  --input: rgb(80 46 18 / 70%);
+  --ring: #9a3b12;
+  --radius: 0.25rem;
+  --sidebar: #603718;
+  --sidebar-foreground: #fbecd0;
+  --sidebar-primary: #ecd6ac;
+  --sidebar-primary-foreground: #33200f;
+  --sidebar-accent: #7d4b24;
+  --sidebar-border: rgb(251 236 208 / 35%);
+  --sidebar-accent-foreground: #fbecd0;
+  --sidebar-ring: #fbecd0;
+}
+
+:root.spex-western [data-site-header] {
+  --background: #573213;
+  --foreground: #fff1d6;
+  --primary: #ecd6ac;
+  --primary-foreground: #33200f;
+  --muted: #432509;
+  --muted-foreground: #ecd6ac;
+  --accent: #3f2409;
+  --accent-foreground: #fff1d6;
+  --border: rgb(236 214 172 / 50%);
+  --input: rgb(236 214 172 / 60%);
+  --ring: #fff1d6;
+}
+
+/* The sun, going down behind the page */
+:root.spex-western body {
+  background-image:
+    radial-gradient(circle at 60% 108%, rgb(214 96 32 / 42%) 0 18rem, transparent 18.2rem),
+    repeating-conic-gradient(from 0deg at 60% 108%, rgb(214 128 48 / 17%) 0 5deg, transparent 5deg 10deg);
+  background-attachment: fixed;
+}
+/* Boards */
+:root.spex-western [data-site-header] {
+  background-image:
+    repeating-linear-gradient(transparent 0 17px, rgb(0 0 0 / 38%) 17px 19px),
+    repeating-linear-gradient(
+      91deg,
+      rgb(255 220 170 / 6%) 0 3px,
+      transparent 3px 11px,
+      rgb(0 0 0 / 8%) 11px 13px,
+      transparent 13px 29px
+    );
+}
+/* Nailed up */
+:root.spex-western :is([data-slot="card"], .bg-card.border:not(.rounded-full)) {
+  border-color: rgb(80 46 18 / 60%);
+  background-image: radial-gradient(circle at 50% 7px, #4a3a2c 2.6px, transparent 3.4px);
+  box-shadow: 2px 3px 6px rgb(51 32 15 / 30%);
+}

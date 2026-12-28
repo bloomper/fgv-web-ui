@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { cleanup, render, screen } from "@testing-library/react";
+import { cleanup, render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { NextIntlClientProvider } from "next-intl";
 import { fgvMessages } from "../i18n.js";
@@ -67,14 +67,29 @@ describe("the header toggles", () => {
     expect(track).toHaveBeenCalledWith("theme-change", { theme: "dark" });
   });
 
-  it("offers the spex theme", async () => {
+  it("offers the spex themes in a group, and marks the one chosen", async () => {
     render(withShell(<ModeToggle />));
 
     await userEvent.click(screen.getByRole("button", { name: sv.toggleTheme }));
-    await userEvent.click(await screen.findByRole("menuitem", { name: sv.themes.spex }));
+    await userEvent.click(await screen.findByRole("menuitem", { name: sv.themes["spex-poster"] }));
 
-    expect(setTheme).toHaveBeenCalledWith("spex");
-    expect(document.cookie).toContain("theme=spex");
+    expect(setTheme).toHaveBeenCalledWith("spex-poster");
+    expect(document.cookie).toContain("theme=spex-poster");
+
+    await userEvent.click(screen.getByRole("button", { name: sv.toggleTheme }));
+    const group = await screen.findByRole("group", { name: sv.spexThemes });
+    const chosen = within(group).getByRole("menuitem", { name: sv.themes["spex-poster"] });
+    expect(chosen.getAttribute("aria-current")).toBe("true");
+  });
+
+  it("remembers the surprise, and sets the day's theme", async () => {
+    render(withShell(<ModeToggle />));
+
+    await userEvent.click(screen.getByRole("button", { name: sv.toggleTheme }));
+    await userEvent.click(await screen.findByRole("menuitem", { name: sv.themes.surprise }));
+
+    expect(setTheme).toHaveBeenCalledWith(expect.stringMatching(/^spex-/));
+    expect(document.cookie).toContain("theme=surprise");
   });
 
   it("changes the language through the application and counts the change", async () => {

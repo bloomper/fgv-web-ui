@@ -1,0 +1,94 @@
+/* Stumfilm: silver on black, titles in title-card frames, film grain. Links and buttons are tinted as old prints were. */
+@font-face {
+  font-family: "Federo";
+  src: url("../fonts/federo-latin.woff2") format("woff2");
+  font-display: swap;
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193,
+    U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+:root.spex-silent {
+  color-scheme: dark !important;
+
+  --spex-display: "Federo", serif;
+  --spex-edge: 20px;
+  --spex-edge-width: 26px;
+  --spex-edge-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='20'%3E%3Cpath d='M0 0h26v19H0Z' fill='%23000'/%3E%3Crect x='7' y='5' width='12' height='9' rx='2' fill='%23d8d8d8'/%3E%3Cpath d='M0 19.5h26' stroke='%23777'/%3E%3C/svg%3E");
+  --spex-doodle: #dedede;
+  --spex-on-primary-panel: #e6cf98;
+  --spex-button-radius: 2px;
+  --spex-button-shadow: none;
+  --spex-active-radius: 2px;
+
+  --background: #0e0e0e;
+  --foreground: #ececec;
+  --card: #1b1b1b;
+  --card-foreground: #ececec;
+  --popover: #1b1b1b;
+  --popover-foreground: #ececec;
+  --primary: #dedede;
+  --primary-foreground: #141414;
+  --link: #e6cf98;
+  --secondary: #333333;
+  --secondary-foreground: #f2f2f2;
+  --muted: #2a2a2a;
+  --muted-foreground: #b5b5b5;
+  --accent: #383838;
+  --accent-foreground: #ffffff;
+  --destructive: #ff9a8f;
+  --border: rgb(255 255 255 / 28%);
+  --input: rgb(255 255 255 / 45%);
+  --ring: #e6cf98;
+  --radius: 0.25rem;
+  --sidebar: #171717;
+  --sidebar-foreground: #e8e8e8;
+  --sidebar-primary: #dedede;
+  --sidebar-primary-foreground: #141414;
+  --sidebar-accent: #333333;
+  --sidebar-border: rgb(255 255 255 / 25%);
+  --sidebar-accent-foreground: #e8e8e8;
+  --sidebar-ring: #e8e8e8;
+}
+
+:root.spex-silent [data-site-header] {
+  --background: #000000;
+  --foreground: #f2f2f2;
+  --primary: #dedede;
+  --primary-foreground: #141414;
+  --muted: #262626;
+  --muted-foreground: #c0c0c0;
+  --accent: #333333;
+  --accent-foreground: #ffffff;
+  --border: rgb(255 255 255 / 35%);
+  --input: rgb(255 255 255 / 45%);
+  --ring: #f2f2f2;
+}
+
+/* The projector's beam, the dark corners of the picture, and grain */
+:root.spex-silent body {
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .16 0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23g)'/%3E%3C/svg%3E"),
+    conic-gradient(from 236deg at 104% -6%, transparent, rgb(255 255 255 / 11%) 6deg 24deg, transparent 34deg),
+    radial-gradient(ellipse at center, #232323, #0b0b0b 80%);
+  background-attachment: fixed;
+}
+/* A title card */
+:root.spex-silent h1 {
+  display: inline-block;
+  max-width: calc(100% - 14px);
+  color: var(--foreground);
+  border: 1px solid currentcolor;
+  outline: 3px solid currentcolor;
+  outline-offset: 4px;
+  margin: 7px 7px 14px;
+  padding: 0.25em 0.7em;
+}
+/* Pictures are in black and white until one points at them; opened in full they keep their colours */
+:root.spex-silent [data-slot="sidebar-inset"] img {
+  filter: grayscale(1) contrast(1.08);
+  transition: filter 300ms;
+}
+:root.spex-silent [data-slot="sidebar-inset"] :is(img:hover, a:hover img, button:hover img) {
+  filter: none;
+}

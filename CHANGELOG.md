@@ -2,16 +2,18 @@
 
 ## Unreleased
 
-- The **spex theme**, a fourth choice in the theme menu: the page as a stage, with a curtain for a header, the sidebar as
-  a call sheet, text on paper, and doodles behind it all (`styles/spex.css`, `shell/spex-decor`). `ThemeProvider` and
-  `SiteHeader` bring it; an application only has to install the version.
+- Seven **spex themes**, in a group of their own in the theme menu: Ridå (a stage with a curtain), Affisch (a letterpress
+  poster), Stumfilm, Tusen och en natt, Kunglig, Vilda västern and Överstruket (the script during rehearsals). Each has its
+  colours, display font, header edge and doodles (`styles/spex/`, `shell/spex-doodles`). `ThemeProvider` and `SiteHeader`
+  bring them; an application only has to install the version.
+- **Överraska mig**: a new spex theme every day, the same one in every application.
 - Themes are a list (`shell/themes`: `THEMES`). `themeBase(theme)` gives the light or dark one a theme is based on, for
   what knows only those: applications use it for the theme they send to Keycloak when logging in and out.
 - The theme follows the user between the applications: its cookie is set on the domain above the application's own
   (`fgv.nu`), read before the first paint and when the user comes back to a tab.
-- The theme menu shows an icon for each theme. Its texts moved to `FgvUi.themes` (were `themeLight`, `themeDark` and
+- The theme menu shows an icon for each theme and marks the one chosen. Its texts moved to `FgvUi.themes` (were `themeLight`, `themeDark` and
   `themeSystem`).
-- Tailwind variant `spex:`. `dark:` applies in the spex theme too, except on its paper.
+- Tailwind variant `spex:`, for all of them. `dark:` applies in the dark ones, in Ridå except on its paper.
 
 ## 0.6.0
 

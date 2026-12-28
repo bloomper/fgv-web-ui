@@ -12,7 +12,7 @@ from one application's content stay in that application.
 
 | Import                              | What                                                                                                                                                                                                                                                                                                                                                          |
 | ----------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `@bloomper/fgv-web-ui/styles.css`   | Theme tokens (light, dark and spex), base layer, `link-row` / `row-link`, header touch targets, print rules                                                                                                                                                                                                                                                   |
+| `@bloomper/fgv-web-ui/styles.css`   | Theme tokens (light, dark and the spex themes), base layer, `link-row` / `row-link`, header touch targets, print rules                                                                                                                                                                                                                                        |
 | `@bloomper/fgv-web-ui/ui/<name>`    | The shadcn `base-vega` components: `button`, `dialog`, `sidebar`, `dropdown-menu`, …                                                                                                                                                                                                                                                                          |
 | `@bloomper/fgv-web-ui/shell/<name>` | The application shell: `site-header`, `app-switcher`, `applications`, `sidebar-parts`, `nav-main`, `toggles`, `page-header`, `dialogs`, `confirm-button`, `data-empty`, `server-pagination`, `pagination`, `data-filter`, `url-filters`, `link-tabs`, `chips`, `status-pages`, `logo`, `logo-text`, `logo-home`, `theme-provider`, `themes`, `shell-provider` |
 | `@bloomper/fgv-web-ui/messages`     | `withFgvMessages(locale, messages)`, which adds the shell's texts under `FgvUi`                                                                                                                                                                                                                                                                               |
@@ -178,17 +178,25 @@ give `css/no-invalid-properties` the option `{ allowUnknownVariables: true }`.
 
 ### 10. Themes
 
-Light, dark and spex, with "system" for light or dark by the device. `shell/themes` lists them; `ThemeProvider` hands them
-to next-themes and shares the choice between the applications through the `theme` cookie. To work in all of them:
+Light, dark and system, and a group of playful ones, the spex themes (`spex-curtain`, `spex-poster`, …), with "surprise" for
+a new one every day. `shell/themes` lists them; `ThemeProvider` hands them to next-themes and shares the choice between the
+applications through the `theme` cookie. To work in all of them:
 
-- Use the tokens (`bg-card`, `text-link`, `border-border`), not fixed colours. In the spex theme a `Card`, a `bg-card`
-  surface, a table, a dialog and a menu are light paper on a dark stage, each with its own values of the tokens.
+- Use the tokens (`bg-card`, `text-link`, `border-border`), not fixed colours. A surface can be light in a dark theme: in
+  Ridå, cards, tables, dialogs and menus are paper on a dark stage, with their own values of the tokens.
 - Send Keycloak `themeBase(theme)`, never the theme itself: its pages are only light or dark.
-- For something of an application's own in the spex theme, use the `spex:` variant.
+- For something of an application's own in the spex themes, use the `spex:` variant.
 
-A new theme is an entry in `THEMES`, its icon in `toggles.tsx`, its name under `themes` in `src/messages/`, and a
-stylesheet with its tokens under `:root.<name>`, imported by `fgv.css`. Headings in the spex theme are set in Limelight
-(SIL Open Font License, `styles/fonts/`), which is downloaded only when the theme is on.
+A new spex theme is:
+
+1. an entry in `THEMES`, called `spex-<name>`, with its light or dark `base` (a dark one also in the `dark` variant in
+   `fgv.css`)
+2. `styles/spex/<name>.css`, imported by `fgv.css`: the tokens and the `--spex-*` values that `styles/spex/base.css` lists
+   at its top
+3. its doodles in `shell/spex-doodles.tsx`, its icon in `shell/toggles.tsx`, and its name under `themes` in `src/messages/`
+
+The display fonts are in `styles/fonts/` with their licences (SIL Open Font License; Special Elite is Apache 2.0). A font
+is downloaded only when its theme is on.
 
 ### 11. Tests
 
