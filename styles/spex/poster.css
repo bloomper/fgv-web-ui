@@ -1,0 +1,93 @@
+/* Affisch: a letterpress theatre poster. Cream paper, black ink and one strong red. */
+@font-face {
+  font-family: "Alfa Slab One";
+  src: url("../fonts/alfa-slab-one-latin-ext.woff2") format("woff2");
+  font-display: swap;
+  unicode-range:
+    U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1E00-1E9F, U+1EF2-1EFF, U+20A0-20AB, U+20AD-20C0,
+    U+2C60-2C7F;
+}
+
+@font-face {
+  font-family: "Alfa Slab One";
+  src: url("../fonts/alfa-slab-one-latin.woff2") format("woff2");
+  font-display: swap;
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193,
+    U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+:root.theme-poster {
+  color-scheme: light !important;
+
+  --spex-display: "Alfa Slab One", serif;
+  --spex-edge: 16px;
+  --spex-edge-width: 24px;
+  --spex-edge-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='16'%3E%3Cpath d='M0 0h24v2L12 14 0 2Z' fill='%23b3201c'/%3E%3Cpath d='M0 0h24L12 10Z' fill='%231c1714'/%3E%3C/svg%3E");
+  --spex-doodle: #a31a17;
+  --spex-on-primary-panel: #b3201c;
+  --spex-button-radius: 2px;
+  --spex-button-shadow: 3px 3px 0 #1c1714;
+  --spex-active-radius: 0;
+
+  --background: #f3e8cf;
+  --foreground: #1c1714;
+  --card: #fcf6e8;
+  --card-foreground: #1c1714;
+  --popover: #fcf6e8;
+  --popover-foreground: #1c1714;
+  --primary: #b3201c;
+  --primary-foreground: #fff8e8;
+  --link: #a31a17;
+  --secondary: #1c1714;
+  --secondary-foreground: #fcf6e8;
+  --muted: #e8dab9;
+  --muted-foreground: #594a3b;
+  --accent: #ecd9a8;
+  --accent-foreground: #1c1714;
+  --destructive: #a31a17;
+  --border: rgb(28 23 20 / 45%);
+  --input: rgb(28 23 20 / 65%);
+  --ring: #b3201c;
+  --radius: 0.125rem;
+  --sidebar: #a31a17;
+  --sidebar-foreground: #fff8e8;
+  --sidebar-primary: #fcf6e8;
+  --sidebar-primary-foreground: #a31a17;
+  --sidebar-accent: #7e110f;
+  --sidebar-border: rgb(255 248 232 / 40%);
+  --sidebar-accent-foreground: #fff8e8;
+  --sidebar-ring: #fff8e8;
+}
+
+:root.theme-poster [data-site-header] {
+  --background: #1c1714;
+  --foreground: #fcf6e8;
+  --primary: #b3201c;
+  --primary-foreground: #fff8e8;
+  --muted: #38302a;
+  --muted-foreground: #dccfb4;
+  --accent: #40362f;
+  --accent-foreground: #fcf6e8;
+  --border: rgb(252 246 232 / 45%);
+  --input: rgb(252 246 232 / 55%);
+  --ring: #fcf6e8;
+}
+
+/* Halftone, thinning out from a corner; faint, as text lies on it */
+:root.theme-poster {
+  --spex-backdrop:
+    linear-gradient(215deg, transparent, var(--background) 42%) 0 0 / 100% 100%,
+    radial-gradient(circle, rgb(179 32 28 / 11%) 2.2px, transparent 2.6px) 0 0 / 11px 11px;
+}
+/* The title is set between the printer's double rules */
+:root.theme-poster h1 {
+  display: inline-block;
+  max-width: 100%;
+  border-block: 5px double var(--foreground);
+  padding-block: 0.15em;
+  text-transform: uppercase;
+}
+:root.theme-poster :is([data-slot="card"], .bg-card.border:not(.rounded-full)) {
+  border: 2px solid var(--foreground);
+}

@@ -9,6 +9,7 @@ import { cn } from "../lib/utils.js";
 import { useIsClient } from "../hooks/use-is-client.js";
 import { AppSwitcher } from "./app-switcher.js";
 import type { Application } from "./applications.js";
+import { SpexSignature } from "./spex-decor.js";
 
 /**
  * The sticky header of every FGV application: the menu button (phones), the application switcher, and the
@@ -31,6 +32,7 @@ export function SiteHeader({
   const isClient = useIsClient();
   const scrolled = useScrolled(translucent);
   const clear = translucent && !scrolled;
+  const current = applications.find((application) => application.current);
 
   return (
     <header
@@ -56,6 +58,7 @@ export function SiteHeader({
           {isClient ? actions : <div className="bg-muted h-8 w-8 animate-pulse rounded" />}
         </div>
       </div>
+      {current && <SpexSignature application={current.id} />}
     </header>
   );
 }

@@ -32,6 +32,10 @@ export function useScrollEnds(ref: RefObject<HTMLElement | null>) {
     measure();
     element.addEventListener("scroll", measure, { passive: true });
     resized.observe(element);
+    if (element.firstElementChild) {
+      // A row whose items are in a list of its own grows without the row itself changing
+      resized.observe(element.firstElementChild);
+    }
     changed.observe(element, { childList: true });
     return () => {
       element.removeEventListener("scroll", measure);

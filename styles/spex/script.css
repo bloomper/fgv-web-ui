@@ -1,0 +1,89 @@
+/* Överstruket: the script during rehearsals, with pencil, tape and a highlighter. */
+@font-face {
+  font-family: "Special Elite";
+  src: url("../fonts/special-elite-latin.woff2") format("woff2");
+  font-display: swap;
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193,
+    U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+:root.theme-script {
+  color-scheme: light !important;
+
+  --spex-display: "Special Elite", monospace;
+  --spex-edge: 14px;
+  --spex-edge-width: 120px;
+  --spex-edge-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='14'%3E%3Cpath d='M0 0h120v7l-9 3-7-4-11 5-9-3-8 4-12-6-8 3-10 4-9-6-11 3-8 3-10-5-9 4L0 7Z' fill='%23e3c27a' stroke='%23a8863d' stroke-width='.8'/%3E%3Cpath d='M-1-1h122v2H-1Z' fill='%23e3c27a'/%3E%3C/svg%3E");
+  --spex-doodle: #4a4a4a;
+  --spex-on-primary-panel: #1d4b9b;
+  --spex-active-radius: 255px 30px 225px 40px / 30px 225px 40px 255px;
+  --spex-button-shadow: 1px 2px 0 rgb(35 35 35 / 35%);
+
+  --background: #efede5;
+  --foreground: #232323;
+  --card: #fffefa;
+  --card-foreground: #232323;
+  --popover: #fffefa;
+  --popover-foreground: #232323;
+  --primary: #1d4b9b;
+  --primary-foreground: #ffffff;
+  --link: #1d4b9b;
+  --secondary: #fbe983;
+  --secondary-foreground: #232323;
+  --muted: #e4e1d6;
+  --muted-foreground: #57544b;
+  --accent: #fdf0a0;
+  --accent-foreground: #232323;
+  --destructive: #b01c26;
+  --border: rgb(35 35 35 / 28%);
+  --input: rgb(35 35 35 / 55%);
+  --ring: #1d4b9b;
+  --radius: 0.25rem;
+  --sidebar: #fdf1ae;
+  --sidebar-foreground: #2a2618;
+  --sidebar-primary: #fdf1ae;
+  --sidebar-primary-foreground: #a01620;
+  --sidebar-accent: #f3dd7a;
+  --sidebar-border: rgb(42 38 24 / 25%);
+  --sidebar-accent-foreground: #2a2618;
+  --sidebar-ring: #2a2618;
+}
+
+:root.theme-script [data-site-header] {
+  --background: #e3c27a;
+  --foreground: #2a2110;
+  --primary: #2a2110;
+  --primary-foreground: #fdf1ae;
+  --muted: #d2ae60;
+  --muted-foreground: #4a3b18;
+  --accent: #d2ae60;
+  --accent-foreground: #2a2110;
+  --border: rgb(42 33 16 / 45%);
+  --input: rgb(42 33 16 / 60%);
+  --ring: #2a2110;
+}
+
+/* The title is gone over with a highlighter */
+:root.theme-script h1 {
+  display: inline-block;
+  max-width: 100%;
+  color: var(--foreground);
+  padding-inline: 0.25em;
+  background: linear-gradient(177deg, transparent 22%, #fbe65f 24% 84%, transparent 87%);
+}
+/* And the headings are underlined, in red and by hand */
+:root.theme-script h2 {
+  display: inline-block;
+  max-width: 100%;
+  padding-bottom: 5px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='6' viewBox='0 0 200 6' preserveAspectRatio='none'%3E%3Cpath d='M1 4C40 1 70 5 110 3s60-2 89 1' fill='none' stroke='%23c4202b' stroke-width='1.8'/%3E%3C/svg%3E")
+    0 100% / 100% 6px no-repeat;
+}
+/* Where one is in the menu is ringed in red pencil */
+:root.theme-script [data-slot="sidebar-menu-button"][data-active="true"] {
+  box-shadow: inset 0 0 0 2px #c4202b;
+}
+:root.theme-script :is([data-slot="card"], .bg-card.border:not(.rounded-full)) {
+  box-shadow: 1px 2px 5px rgb(35 35 35 / 22%);
+}

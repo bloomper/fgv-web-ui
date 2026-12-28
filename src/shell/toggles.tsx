@@ -1,22 +1,93 @@
 "use client";
 
 import * as React from "react";
-import { Languages, Moon, Sun } from "lucide-react";
+import {
+  Check,
+  Crown,
+  Dices,
+  Film,
+  Languages,
+  type LucideIcon,
+  Megaphone,
+  Monitor,
+  Moon,
+  MoonStar,
+  PencilLine,
+  Sun,
+  Theater,
+} from "lucide-react";
 import { useTheme } from "next-themes";
 import { useLocale, useTranslations } from "next-intl";
 import { Button } from "../ui/button.js";
-import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "../ui/dropdown-menu.js";
-import { SE, US } from "./flags.js";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuGroup,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from "../ui/dropdown-menu.js";
+import { useIsClient } from "../hooks/use-is-client.js";
+import { GB, SE } from "./flags.js";
+import { Revolver } from "./revolver.js";
 import { useFgvShell } from "./shell-provider.js";
+import { isSpexTheme, rememberTheme, resolveTheme, SPEX_THEMES, type ThemeChoice, themeFromCookies } from "./themes.js";
 
-type Theme = "light" | "dark" | "system";
+const THEME_ICONS: Record<ThemeChoice, LucideIcon> = {
+  light: Sun,
+  dark: Moon,
+  system: Monitor,
+  "theme-curtain": Theater,
+  "theme-poster": Megaphone,
+  "theme-silent": Film,
+  "theme-nights": MoonStar,
+  "theme-royal": Crown,
+  "theme-western": Revolver,
+  "theme-script": PencilLine,
+  surprise: Dices,
+};
+const PLAIN: ReadonlyArray<ThemeChoice> = ["light", "dark", "system"];
+const PLAYFUL: ReadonlyArray<ThemeChoice> = [...SPEX_THEMES, "surprise"];
+
+/** Rendered when the menu opens, so it reads the choice as it is then. */
+function ThemeItems({
+  choices,
+  choose,
+}: {
+  choices: ReadonlyArray<ThemeChoice>;
+  choose: (value: ThemeChoice) => void;
+}) {
+  const t = useTranslations("FgvUi");
+  const { theme } = useTheme();
+  const current = themeFromCookies(document.cookie) ?? theme;
+
+  return choices.map((value) => {
+    const Icon = THEME_ICONS[value];
+
+    return (
+      <DropdownMenuItem
+        key={value}
+        aria-current={value === current ? "true" : undefined}
+        onClick={() => choose(value)}
+      >
+        <Icon aria-hidden="true" />
+        <span className="flex-1">{t(`themes.${value}`)}</span>
+        {value === current && <Check aria-hidden="true" />}
+      </DropdownMenuItem>
+    );
+  });
+}
 
 /**
- * The theme menu in the header. The choice is also kept in the `theme` cookie, so the server can render the right
- * theme on the next visit.
+ * The theme menu in the header. The choice is also kept in the `theme` cookie, which the FGV applications share, so
+ * it follows the user between them and to the login page.
  */
 export function ModeToggle() {
-  const { setTheme } = useTheme();
+  const { theme, setTheme } = useTheme();
+  // The server does not know the theme. With "surprise" it is the icon of the day's theme
+  const isClient = useIsClient();
+  const SpexIcon = isClient && isSpexTheme(theme) ? THEME_ICONS[theme] : null;
   const { track } = useFgvShell();
   const t = useTranslations("FgvUi");
 
@@ -24,9 +95,9 @@ export function ModeToggle() {
     return null;
   }
 
-  const choose = (value: Theme) => {
-    setTheme(value);
-    document.cookie = `theme=${encodeURIComponent(value)}; Path=/; Max-Age=31536000; SameSite=Lax`;
+  const choose = (value: ThemeChoice) => {
+    setTheme(resolveTheme(value));
+    rememberTheme(value);
     track?.("theme-change", { theme: value });
   };
 
@@ -41,14 +112,29 @@ export function ModeToggle() {
           />
         }
       >
-        <Sun className="h-[1.2rem] w-[1.2rem] scale-100 rotate-0 transition-all dark:scale-0 dark:-rotate-90" />
-        <Moon className="absolute h-[1.2rem] w-[1.2rem] scale-0 rotate-90 transition-all dark:scale-100 dark:rotate-0" />
+        {SpexIcon ? (
+          <SpexIcon className="h-[1.2rem] w-[1.2rem]" />
+        ) : (
+          <>
+            <Sun className="h-[1.2rem] w-[1.2rem] scale-100 rotate-0 transition-all dark:scale-0 dark:-rotate-90" />
+            <Moon className="absolute h-[1.2rem] w-[1.2rem] scale-0 rotate-90 transition-all dark:scale-100 dark:rotate-0" />
+          </>
+        )}
         <span className="sr-only">{t("toggleTheme")}</span>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end">
-        <DropdownMenuItem onClick={() => choose("light")}>{t("themeLight")}</DropdownMenuItem>
-        <DropdownMenuItem onClick={() => choose("dark")}>{t("themeDark")}</DropdownMenuItem>
-        <DropdownMenuItem onClick={() => choose("system")}>{t("themeSystem")}</DropdownMenuItem>
+        <ThemeItems
+          choices={PLAIN}
+          choose={choose}
+        />
+        <DropdownMenuSeparator />
+        <DropdownMenuGroup>
+          <DropdownMenuLabel>{t("spexThemes")}</DropdownMenuLabel>
+          <ThemeItems
+            choices={PLAYFUL}
+            choose={choose}
+          />
+        </DropdownMenuGroup>
       </DropdownMenuContent>
     </DropdownMenu>
   );
@@ -58,7 +144,7 @@ type FlagIcon = React.ComponentType<React.SVGProps<SVGSVGElement>>;
 
 const LANGUAGES: ReadonlyArray<{ code: string; label: string; icon: FlagIcon }> = [
   { code: "sv", label: "Svenska", icon: SE },
-  { code: "en", label: "English", icon: US },
+  { code: "en", label: "English", icon: GB },
 ];
 
 /** The language menu in the header. It switches through the application's `changeLocale` (FgvShellProvider). */

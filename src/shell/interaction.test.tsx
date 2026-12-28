@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { cleanup, render, screen } from "@testing-library/react";
+import { cleanup, render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { NextIntlClientProvider } from "next-intl";
 import { fgvMessages } from "../i18n.js";
@@ -12,13 +12,15 @@ import { FgvShellProvider } from "./shell-provider.js";
 import { LanguageToggle, ModeToggle } from "./toggles.js";
 import { ConfirmButton } from "./confirm-button.js";
 import { type Dialogs, DialogsProvider, useDialogs } from "./dialogs.js";
+import { SPEX_THEMES } from "./themes.js";
 import { Page, PageHeader } from "./page-header.js";
 
 const sv = fgvMessages.sv;
 const setTheme = vi.hoisted(() => vi.fn());
+let theme: string | undefined;
 let pathname = "/";
 
-vi.mock("next-themes", () => ({ useTheme: () => ({ setTheme }) }));
+vi.mock("next-themes", () => ({ useTheme: () => ({ theme, setTheme }) }));
 vi.mock("next/navigation", () => ({ usePathname: () => pathname }));
 vi.mock("next/link", () => ({
   default: ({ children, href, ...props }: { children?: ReactNode; href: string }) => (
@@ -51,6 +53,7 @@ const withShell = (children: ReactNode) => (
 beforeEach(() => {
   vi.clearAllMocks();
   pathname = "/";
+  theme = undefined;
 });
 
 afterEach(cleanup);
@@ -60,11 +63,54 @@ describe("the header toggles", () => {
     render(withShell(<ModeToggle />));
 
     await userEvent.click(screen.getByRole("button", { name: sv.toggleTheme }));
-    await userEvent.click(await screen.findByRole("menuitem", { name: sv.themeDark }));
+    await userEvent.click(await screen.findByRole("menuitem", { name: sv.themes.dark }));
 
     expect(setTheme).toHaveBeenCalledWith("dark");
     expect(document.cookie).toContain("theme=dark");
     expect(track).toHaveBeenCalledWith("theme-change", { theme: "dark" });
+  });
+
+  it("offers the spex themes in a group, and marks the one chosen", async () => {
+    render(withShell(<ModeToggle />));
+
+    await userEvent.click(screen.getByRole("button", { name: sv.toggleTheme }));
+    await userEvent.click(await screen.findByRole("menuitem", { name: sv.themes["theme-poster"] }));
+
+    expect(setTheme).toHaveBeenCalledWith("theme-poster");
+    expect(document.cookie).toContain("theme=theme-poster");
+
+    // The menu that was clicked is gone before it is opened again, or the closing one could be found
+    await waitFor(() => expect(screen.queryByRole("menu")).toBeNull());
+    await userEvent.click(screen.getByRole("button", { name: sv.toggleTheme }));
+    const group = await screen.findByRole("group", { name: sv.spexThemes });
+    const chosen = within(group).getByRole("menuitem", { name: sv.themes["theme-poster"] });
+    expect(chosen.getAttribute("aria-current")).toBe("true");
+  });
+
+  it("shows the chosen spex theme's own icon on the button", () => {
+    const icons = SPEX_THEMES.map((name) => {
+      theme = name;
+      const { unmount } = render(withShell(<ModeToggle />));
+      const shown = screen.getByRole("button", { name: sv.toggleTheme }).querySelectorAll("svg");
+      const icon = shown[0].innerHTML;
+
+      // Only its own: the sun or the moon would lie on top of it
+      expect(shown).toHaveLength(1);
+      unmount();
+      return icon;
+    });
+
+    expect(new Set(icons).size).toBe(SPEX_THEMES.length);
+  });
+
+  it("remembers the surprise, and sets the day's theme", async () => {
+    render(withShell(<ModeToggle />));
+
+    await userEvent.click(screen.getByRole("button", { name: sv.toggleTheme }));
+    await userEvent.click(await screen.findByRole("menuitem", { name: sv.themes.surprise }));
+
+    expect(setTheme).toHaveBeenCalledWith(expect.stringMatching(/^theme-/));
+    expect(document.cookie).toContain("theme=surprise");
   });
 
   it("changes the language through the application and counts the change", async () => {

@@ -1,5 +1,38 @@
 # Changelog
 
+## 0.7.0
+
+What the applications had copies of:
+
+- `AppProvider` (`shell/app-provider`): texts and switching language, theme, cookie notice, toasts, form messages and
+  signing out, for each application's `provider.client.tsx`. `FgvShellProvider` takes `signOut`.
+- `NavUser`, `LogoutButton` and `useLogout`, `AboutPage`, `SupportPage`, `ErrorPage`, `GlobalErrorPage`,
+  `ConsentManager`, `FormValidation`, `DatePicker` and `PartialDatePicker`, `FileInput`, `SubmitButton`,
+  `RunJobButton`, `SpexipediaSyncStatus`.
+- The change log of Spexarkiv, Spexflix, Spexgram, Spexify and Spexipedia: `ChangeLog` and `RecordHistory`
+  (`shell/change-log`), `PeriodFilter`, and their helpers in `shell/audit`.
+- `ScrollArrows` (`shell/scroll-arrows`), from Nyuppsättning's tabs: arrows at the ends of a row that scrolls sideways.
+- English is the British flag in the language menu.
+- Helpers: `shell/auth` (login and logout addresses), `shell/format` (`formatInstant`), `shell/track`.
+- `server/`: `umami` (the script and its two routes), `gravatar`, and the `login-error` route.
+- Their texts are under `FgvUi`. New peer dependencies: `c15t`, `@c15t/translations`, `date-fns`, `use-intl`.
+
+Themes:
+
+
+- Seven **spex themes**, in a group of their own in the theme menu: Ridå (a stage with a curtain), Affisch (a letterpress
+  poster), Stumfilm, Tusen och en natt, Kunglig, Vilda västern and Överstruket (the script during rehearsals). Each has its
+  colours, display font, header edge and doodles (`styles/spex/`, `shell/spex-doodles`). `ThemeProvider` and `SiteHeader`
+  bring them; an application only has to install the version.
+- **Överraska mig**: a new spex theme every day, the same one in every application.
+- Themes are a list (`shell/themes`: `THEMES`). `themeBase(theme)` gives the light or dark one a theme is based on, for
+  what knows only those: applications use it for the theme they send to Keycloak when logging in and out.
+- The theme follows the user between the applications: its cookie is set on the domain above the application's own
+  (`fgv.nu`), read before the first paint and when the user comes back to a tab.
+- The theme menu shows an icon for each theme and marks the one chosen. Its texts moved to `FgvUi.themes` (were `themeLight`, `themeDark` and
+  `themeSystem`).
+- Tailwind variant `spex:`, for all of them. `dark:` applies in the dark ones, in Ridå except on its paper.
+
 ## 0.6.0
 
 - `useScrollEnds` (`hooks/use-scroll-ends`): whether a row that scrolls sideways can go further back or on, so its
