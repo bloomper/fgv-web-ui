@@ -10,6 +10,7 @@
  *   --spex-display          the headings' font
  *   --spex-edge             how far the header's edge hangs over the page
  *   --spex-edge-image, --spex-edge-width   the edge, one repeat of it
+ *   --spex-backdrop         optional: what is painted behind the page, as `background` layers
  *   --spex-doodle           the doodles' colour
  *   --spex-title-shadow     optional
  *   --spex-button-radius, --spex-button-shadow, --spex-active-radius   optional
@@ -17,7 +18,7 @@
  */
 
 /* Charts, on the dark ones */
-:root:is(.spex-curtain, .spex-silent, .spex-nights) {
+:root:is(.theme-curtain, .theme-silent, .theme-nights) {
   --chart-1: oklch(0.82 0.15 85);
   --chart-2: oklch(0.7 0.17 25);
   --chart-3: oklch(0.72 0.12 190);
@@ -34,7 +35,7 @@
 
 /* --- Surfaces ------------------------------------------------------------------------------------------------------ */
 
-:root[class*="spex-"] :is([data-slot="sidebar-inner"], [data-slot="sidebar"][data-mobile="true"]) {
+:root[class*="theme-"] :is([data-slot="sidebar-inner"], [data-slot="sidebar"][data-mobile="true"]) {
   --background: var(--sidebar);
   --foreground: var(--sidebar-foreground);
   --muted: var(--sidebar-accent);
@@ -45,24 +46,69 @@
 
   color: var(--foreground);
 }
-:root[class*="spex-"] [data-site-header] {
+:root[class*="theme-"] [data-site-header] {
   color: var(--foreground);
 }
 /* Paper is not see-through, or what is on it would be hard to read */
-:root[class*="spex-"] :is([data-slot="table-container"], [data-slot="card"]:not([class*="bg-primary"])) {
+:root[class*="theme-"] :is([data-slot="table-container"], [data-slot="card"]:not([class*="bg-primary"])) {
   background-color: var(--card);
 }
 /* An application's frame around a table is rounded; the paper in it follows */
-:root[class*="spex-"] [data-slot="table-container"] {
+:root[class*="theme-"] [data-slot="table-container"] {
   border-radius: inherit;
 }
 /* A button in the primary's text colour, on a panel in the primary */
-:root[class*="spex-"] .bg-primary-foreground {
+:root[class*="theme-"] .bg-primary-foreground {
   --link: var(--spex-on-primary-panel);
 }
 
-/* Lets the stage and its doodles, which are behind the page, show through */
-:root[class*="spex-"] :is([data-slot="sidebar-wrapper"], [data-slot="sidebar-inset"]) {
+/* The cookie notice (c15t), in the theme's colours: it is a sheet like the menus */
+:root[class*="theme-"] {
+  --c15t-surface: var(--popover);
+  --c15t-surface-hover: color-mix(in oklab, var(--popover-foreground) 6%, var(--popover));
+  --c15t-text: var(--popover-foreground);
+  --c15t-text-muted: color-mix(in oklab, var(--popover-foreground) 80%, var(--popover));
+  --c15t-primary: var(--spex-notice-action, var(--link));
+  --c15t-primary-hover: var(--c15t-primary);
+  --c15t-text-on-primary: var(--popover);
+  --c15t-border: color-mix(in oklab, var(--popover-foreground) 25%, var(--popover));
+  --c15t-border-hover: color-mix(in oklab, var(--popover-foreground) 45%, var(--popover));
+  --c15t-radius-lg: var(--radius);
+  --c15t-radius-md: var(--radius);
+}
+
+/* The backdrop stays put while the page scrolls. A layer of its own, as phones do not do `background-attachment` */
+:root[class*="theme-"] body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  background: var(--spex-backdrop, none);
+}
+/*
+ * A bar that lies on the page and that the page scrolls beneath, marked `fgv-page-bar`: it is painted with the very same
+ * backdrop, in the same place, so it does not show as a patch of plain colour.
+ */
+:root[class*="theme-"] .fgv-page-bar {
+  background: var(--spex-backdrop, none);
+  background-attachment: fixed;
+  background-color: var(--background);
+  backdrop-filter: none;
+}
+/* A picture behind the top of a page fades out into it, rather than into a plain colour */
+:root[class*="theme-"] .fgv-page-hero {
+  mask: linear-gradient(black 55%, transparent);
+}
+/* The bar's fades, at the ends of a row that scrolls sideways */
+:root[class*="theme-"] .fgv-page-fade-left {
+  mask: linear-gradient(90deg, black 50%, transparent);
+}
+:root[class*="theme-"] .fgv-page-fade-right {
+  mask: linear-gradient(270deg, black 50%, transparent);
+}
+
+/* Lets the stage and its doodles, which are behind the page, show through; the last is a page without the sidebar */
+:root[class*="theme-"] :is([data-slot="sidebar-wrapper"], [data-slot="sidebar-inset"], .bg-background.min-h-dvh) {
   background-color: transparent;
 }
 
@@ -163,10 +209,13 @@
 
 /* --- The header's edge ---------------------------------------------------------------------------------------------- */
 
-:root[class*="spex-"] [data-site-header] {
+/* Solid even where an application lets the page show through it (Spexflix): its lettering is for its own colour */
+:root[class*="theme-"] [data-site-header] {
   border-bottom-color: transparent;
+  background-color: var(--background);
+  backdrop-filter: none;
 }
-:root[class*="spex-"] [data-site-header]::after {
+:root[class*="theme-"] [data-site-header]::after {
   content: "";
   position: absolute;
   inset: 100% 0 auto;
@@ -176,19 +225,24 @@
 }
 
 /* Room for the edge: above the page, in the sidebar, and in a bar that sticks under the header */
-:root[class*="spex-"] [data-slot="sidebar-inset"] {
+:root[class*="theme-"] [data-slot="sidebar-inset"] {
   padding-top: calc(var(--spex-edge) - 0.375rem);
 }
-:root[class*="spex-"] [data-slot="sidebar-container"] [data-slot="sidebar-inner"] {
+:root[class*="theme-"] [data-slot="sidebar-container"] [data-slot="sidebar-inner"] {
   padding-top: var(--spex-edge);
 }
-:root[class*="spex-"] .sticky.top-\(--header-height\) {
+:root[class*="theme-"] .sticky.top-\(--header-height\) {
   padding-top: var(--spex-edge);
+}
+/* A toolbar with a frame of its own keeps clear of the edge instead */
+:root[class*="theme-"] .sticky.top-\(--header-height\).rounded-lg {
+  top: calc(var(--header-height) + var(--spex-edge));
+  padding-top: 0.5rem;
 }
 
 /* --- The sidebar ------------------------------------------------------------------------------------------------ */
 
-:root[class*="spex-"] [data-slot="sidebar-menu-button"][data-active="true"] {
+:root[class*="theme-"] [data-slot="sidebar-menu-button"][data-active="true"] {
   border-radius: var(--spex-active-radius, 225px 12px 255px 12px / 12px 255px 12px 225px);
   background-color: var(--sidebar-primary);
   color: var(--sidebar-primary-foreground);
@@ -196,57 +250,57 @@
 
 /* --- Lettering ----------------------------------------------------------------------------------------------------- */
 
-:root[class*="spex-"] :is(h1, h2, [data-slot="card-title"], [data-slot$="dialog-title"], [data-slot="empty-title"]),
-:root[class*="spex-"] [data-site-header] p span {
+:root[class*="theme-"] :is(h1, h2, [data-slot="card-title"], [data-slot$="dialog-title"], [data-slot="empty-title"]),
+:root[class*="theme-"] [data-site-header] p span {
   font-family: var(--spex-display);
   font-weight: 400;
   letter-spacing: 0.01em;
 }
-:root[class*="spex-"] h1 {
+:root[class*="theme-"] h1 {
   overflow-wrap: anywhere;
   color: var(--link);
 }
-:root[class*="spex-"] [data-page] h1 {
+:root[class*="theme-"] [data-page] h1 {
   text-shadow: var(--spex-title-shadow, none);
 }
-:root[class*="spex-"] .bg-card h1,
-:root[class*="spex-"] [data-slot="card"] h1 {
+:root[class*="theme-"] .bg-card h1,
+:root[class*="theme-"] [data-slot="card"] h1 {
   text-shadow: none;
 }
 
 /* --- Props --------------------------------------------------------------------------------------------------------- */
 
 /* Drawn by hand: corners that do not match and a hard shadow. Not where buttons are joined into a row */
-:root[class*="spex-"] .fgv-button-solid:not(.rounded-none, .rounded-full) {
+:root[class*="theme-"] .fgv-button-solid:not(.rounded-none, .rounded-full) {
   border-radius: var(--spex-button-radius, 225px 15px 255px 15px / 15px 255px 15px 225px);
   box-shadow: var(--spex-button-shadow, 2px 2px 0 oklch(0.12 0.05 330 / 60%));
 }
-:root[class*="spex-"] .fgv-button-solid.fgv-button-icon {
+:root[class*="theme-"] .fgv-button-solid.fgv-button-icon {
   border-radius: 48% 52% 46% 54% / 54% 46% 52% 48%;
 }
-:root[class*="spex-"] [data-slot="button"]:focus-visible {
+:root[class*="theme-"] [data-slot="button"]:focus-visible {
   outline: 2px solid var(--ring);
   outline-offset: 2px;
 }
 
-:root[class*="spex-"] .lucide {
+:root[class*="theme-"] .lucide {
   stroke-width: 2.3;
 }
 
 /* Pasted up slightly crooked, but not in tables and lists, which stay straight */
-:root[class*="spex-"] [data-slot="badge"] {
+:root[class*="theme-"] [data-slot="badge"] {
   border-radius: 4px 7px 3px 8px;
 }
-:root[class*="spex-"] [data-slot="badge"]:not(table *, ul *, ol *) {
+:root[class*="theme-"] [data-slot="badge"]:not(table *, ul *, ol *) {
   rotate: -2deg;
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  :root[class*="spex-"] [data-slot="button"]:active {
+  :root[class*="theme-"] [data-slot="button"]:active {
     translate: 1px 1px;
   }
   @media (hover: hover) {
-    :root[class*="spex-"] :is([data-slot="button"], [data-slot="sidebar-menu-button"]):hover .lucide {
+    :root[class*="theme-"] :is([data-slot="button"], [data-slot="sidebar-menu-button"]):hover .lucide {
       animation: spex-wiggle 400ms ease-in-out;
     }
   }
@@ -266,18 +320,21 @@
   [data-spex-decor] {
     display: none;
   }
-  :root[class*="spex-"],
-  :root[class*="spex-"] :is([data-slot="card"], .bg-card) {
+  :root[class*="theme-"],
+  :root[class*="theme-"] :is([data-slot="card"], .bg-card) {
     --background: white;
     --foreground: black;
     --card: white;
     --muted-foreground: oklch(0.4 0 0);
     --link: oklch(0.4 0.17 18);
   }
-  :root[class*="spex-"] body {
+  :root[class*="theme-"] body {
     background: white;
   }
-  :root[class*="spex-"] [data-page] h1 {
+  :root[class*="theme-"] body::before {
+    display: none;
+  }
+  :root[class*="theme-"] [data-page] h1 {
     text-shadow: none;
   }
 }

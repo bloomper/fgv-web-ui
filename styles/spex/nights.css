@@ -19,7 +19,7 @@
     U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
-:root.spex-nights {
+:root.theme-nights {
   color-scheme: dark !important;
 
   --spex-display: "Aladin", serif;
@@ -63,7 +63,7 @@
   --sidebar-ring: #f5edd8;
 }
 
-:root.spex-nights [data-site-header] {
+:root.theme-nights [data-site-header] {
   --background: #0a4f58;
   --foreground: #fdf6e3;
   --primary: #f2ca66;
@@ -78,20 +78,14 @@
 }
 
 /* Stars, and a glow at the horizon */
-:root.spex-nights body {
-  background-image:
-    radial-gradient(circle at 20px 30px, rgb(255 255 255 / 45%) 1px, transparent 1.6px),
-    radial-gradient(circle at 150px 110px, rgb(242 202 102 / 45%) 1.2px, transparent 2px),
-    radial-gradient(circle at 90px 190px, rgb(255 255 255 / 35%) 0.8px, transparent 1.4px),
-    linear-gradient(transparent 55%, rgb(12 117 125 / 38%));
-  background-size:
-    220px 220px,
-    260px 240px,
-    190px 230px,
-    100% 100%;
-  background-attachment: fixed;
+:root.theme-nights {
+  --spex-backdrop:
+    radial-gradient(circle at 20px 30px, rgb(255 255 255 / 45%) 1px, transparent 1.6px) 0 0 / 220px 220px,
+    radial-gradient(circle at 150px 110px, rgb(242 202 102 / 45%) 1.2px, transparent 2px) 0 0 / 260px 240px,
+    radial-gradient(circle at 90px 190px, rgb(255 255 255 / 35%) 0.8px, transparent 1.4px) 0 0 / 190px 230px,
+    linear-gradient(transparent 55%, rgb(12 117 125 / 38%)) 0 0 / 100% 100%;
 }
 /* Eight-pointed tiles on the header, too faint to disturb */
-:root.spex-nights [data-site-header] {
+:root.theme-nights [data-site-header] {
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' fill='none' stroke='%23f2ca66' stroke-opacity='.14'%3E%3Cpath d='M14 14h28v28H14ZM28 8l20 20-20 20L8 28Z'/%3E%3C/svg%3E");
 }

@@ -19,7 +19,7 @@
     U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
-:root.spex-royal {
+:root.theme-royal {
   color-scheme: light !important;
 
   --spex-display: "Pirata One", serif;
@@ -62,7 +62,7 @@
   --sidebar-ring: #fdf0d5;
 }
 
-:root.spex-royal [data-site-header] {
+:root.theme-royal [data-site-header] {
   --background: #1f3a8a;
   --foreground: #fdf6e0;
   --primary: #dcb650;
@@ -77,16 +77,15 @@
 }
 
 /* Damask, woven faintly in the parchment, darkening at the edges */
-:root.spex-royal body {
-  background-image:
+:root.theme-royal {
+  --spex-backdrop:
     radial-gradient(ellipse at center, transparent 50%, rgb(138 106 31 / 24%)),
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' fill='%238a6a1f' fill-opacity='.08'%3E%3Cpath d='M32 14c5 6 5 10 0 18-5-8-5-12 0-18ZM20 24c6 0 9 3 11 10-7 0-11-3-11-10ZM44 24c-6 0-9 3-11 10 7 0 11-3 11-10ZM26 37h12v3H26ZM32 40l4 9h-8Z'/%3E%3C/svg%3E");
-  background-attachment: fixed;
 }
-:root.spex-royal h1::first-letter {
+:root.theme-royal h1::first-letter {
   color: #a3162a;
 }
 /* Framed in gold, twice */
-:root.spex-royal :is([data-slot="card"], .bg-card.border:not(.rounded-full)) {
+:root.theme-royal :is([data-slot="card"], .bg-card.border:not(.rounded-full)) {
   border: 4px double #9a7424;
 }

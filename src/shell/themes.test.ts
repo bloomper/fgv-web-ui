@@ -20,14 +20,14 @@ describe("themes", () => {
   });
 
   it("gives what knows only light and dark the theme's base", () => {
-    expect(themeBase("spex-curtain")).toBe("dark");
-    expect(themeBase("spex-poster")).toBe("light");
+    expect(themeBase("theme-curtain")).toBe("dark");
+    expect(themeBase("theme-poster")).toBe("light");
     expect(themeBase("surprise")).toMatch(/^(light|dark)$/);
     expect(themeBase("light")).toBe("light");
     expect(themeBase("system")).toBe("system");
     expect(themeBase("neon")).toBeUndefined();
     expect(themeBase(undefined)).toBeUndefined();
-    expect(isThemeChoice("spex-royal")).toBe(true);
+    expect(isThemeChoice("theme-royal")).toBe(true);
     expect(isThemeChoice("neon")).toBe(false);
   });
 
@@ -43,8 +43,8 @@ describe("themes", () => {
   it("gives every theme a stylesheet that says whether it is light or dark, as the list does", () => {
     const styles = readFileSync("styles/fgv.css", "utf8");
 
-    for (const { name, base } of THEMES.filter((theme) => theme.name.startsWith("spex-"))) {
-      const file = `spex/${name.slice(5)}.css`;
+    for (const { name, base } of THEMES.filter((theme) => theme.name.startsWith("theme-"))) {
+      const file = `spex/${name.slice(6)}.css`;
 
       expect(styles).toContain(`@import "./${file}";`);
       const css = readFileSync(`styles/${file}`, "utf8");
@@ -67,13 +67,13 @@ describe("themes", () => {
   });
 
   it("reads the shared cookie rather than an older one of the application's own", () => {
-    expect(themeFromCookies("theme=dark; locale=sv; theme=spex-royal")).toBe("spex-royal");
+    expect(themeFromCookies("theme=dark; locale=sv; theme=theme-royal")).toBe("theme-royal");
     expect(themeFromCookies("mytheme=dark; locale=sv")).toBeUndefined();
     expect(themeFromCookies("theme=neon")).toBeUndefined();
   });
 
   it("knows the same paper in the dark variant as in the spex theme", () => {
-    const paper = /:root\.spex-curtain\s+:is\(([^)]*\[data-slot="alert"\][^)]*)\)/.exec(
+    const paper = /:root\.theme-curtain\s+:is\(([^)]*\[data-slot="alert"\][^)]*)\)/.exec(
       readFileSync("styles/spex/curtain.css", "utf8")
     )![1];
     const variant = /@custom-variant dark .*?:where\(:not\((.*?)\):not\((.*?)\)/.exec(

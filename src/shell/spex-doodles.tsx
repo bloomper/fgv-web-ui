@@ -278,13 +278,13 @@ export const DOODLES = {
 
 /** What each theme draws behind the page: seven places, the odd ones on phones too. */
 export const THEME_DOODLES: Record<SpexThemeName, ReadonlyArray<keyof typeof DOODLES>> = {
-  "spex-curtain": ["hat", "notes", "masks", "star", "monocle", "moustache", "star"],
-  "spex-poster": ["hand", "star", "flourish", "star", "megaphone", "moustache", "star"],
-  "spex-silent": ["camera", "bowler", "film", "star", "iris", "moustache", "star"],
-  "spex-nights": ["crescent", "lamp", "carpet", "star", "dome", "lamp", "star"],
-  "spex-royal": ["crown", "goblet", "shield", "star", "seal", "crown", "star"],
-  "spex-western": ["stetson", "horseshoe", "cactus", "star", "boot", "horseshoe", "star"],
-  "spex-script": ["cup", "clip", "scribble", "star", "pencil", "cup", "clip"],
+  "theme-curtain": ["hat", "notes", "masks", "star", "monocle", "moustache", "star"],
+  "theme-poster": ["hand", "star", "flourish", "star", "megaphone", "moustache", "star"],
+  "theme-silent": ["camera", "bowler", "film", "star", "iris", "moustache", "star"],
+  "theme-nights": ["crescent", "lamp", "carpet", "star", "dome", "lamp", "star"],
+  "theme-royal": ["crown", "goblet", "shield", "star", "seal", "crown", "star"],
+  "theme-western": ["stetson", "horseshoe", "cactus", "star", "boot", "horseshoe", "star"],
+  "theme-script": ["cup", "clip", "scribble", "star", "pencil", "cup", "clip"],
 };
 
 /** Each application's own doodle, in the bottom corner. */

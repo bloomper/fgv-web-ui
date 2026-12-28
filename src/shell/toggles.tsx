@@ -2,7 +2,6 @@
 
 import * as React from "react";
 import {
-  Beer,
   Check,
   Crown,
   Dices,
@@ -31,6 +30,7 @@ import {
 } from "../ui/dropdown-menu.js";
 import { useIsClient } from "../hooks/use-is-client.js";
 import { SE, US } from "./flags.js";
+import { Revolver } from "./revolver.js";
 import { useFgvShell } from "./shell-provider.js";
 import { isSpexTheme, rememberTheme, resolveTheme, SPEX_THEMES, type ThemeChoice, themeFromCookies } from "./themes.js";
 
@@ -38,13 +38,13 @@ const THEME_ICONS: Record<ThemeChoice, LucideIcon> = {
   light: Sun,
   dark: Moon,
   system: Monitor,
-  "spex-curtain": Theater,
-  "spex-poster": Megaphone,
-  "spex-silent": Film,
-  "spex-nights": MoonStar,
-  "spex-royal": Crown,
-  "spex-western": Beer,
-  "spex-script": PencilLine,
+  "theme-curtain": Theater,
+  "theme-poster": Megaphone,
+  "theme-silent": Film,
+  "theme-nights": MoonStar,
+  "theme-royal": Crown,
+  "theme-western": Revolver,
+  "theme-script": PencilLine,
   surprise: Dices,
 };
 const PLAIN: ReadonlyArray<ThemeChoice> = ["light", "dark", "system"];

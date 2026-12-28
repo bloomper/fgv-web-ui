@@ -2,31 +2,31 @@
  * The themes every FGV application offers, in the order the theme menu lists them.
  *
  * `base` says whether a theme is a light or a dark one, for what only knows those two: the toasts, Keycloak's login
- * page. The playful ones are called `spex-…`; the menu keeps them in a group of their own, and `styles/spex/base.css`
+ * page. The playful ones are called `theme-…`; the menu keeps them in a group of their own, and `styles/spex/base.css`
  * goes by the name. To add one: an entry here, its icon in `toggles.tsx`, its name in `messages/` (`themes.<name>`),
  * its doodles in `spex-doodles.tsx`, and `styles/spex/<name>.css`, imported by `fgv.css`.
  */
 export const THEMES = [
   { name: "light", base: "light" },
   { name: "dark", base: "dark" },
-  { name: "spex-curtain", base: "dark" },
-  { name: "spex-poster", base: "light" },
-  { name: "spex-silent", base: "dark" },
-  { name: "spex-nights", base: "dark" },
-  { name: "spex-royal", base: "light" },
-  { name: "spex-western", base: "light" },
-  { name: "spex-script", base: "light" },
+  { name: "theme-curtain", base: "dark" },
+  { name: "theme-poster", base: "light" },
+  { name: "theme-silent", base: "dark" },
+  { name: "theme-nights", base: "dark" },
+  { name: "theme-royal", base: "light" },
+  { name: "theme-western", base: "light" },
+  { name: "theme-script", base: "light" },
 ] as const;
 
 export type ThemeName = (typeof THEMES)[number]["name"];
-export type SpexThemeName = Extract<ThemeName, `spex-${string}`>;
+export type SpexThemeName = Extract<ThemeName, `theme-${string}`>;
 /** What a user can choose: a theme, the device's light or dark one, or a new spex theme every day. */
 export type ThemeChoice = ThemeName | "system" | "surprise";
 
 export const THEME_COOKIE = "theme";
 
 export function isSpexTheme(value: unknown): value is SpexThemeName {
-  return typeof value === "string" && value.startsWith("spex-") && THEMES.some((theme) => theme.name === value);
+  return typeof value === "string" && value.startsWith("theme-") && THEMES.some((theme) => theme.name === value);
 }
 
 export const SPEX_THEMES: ReadonlyArray<SpexThemeName> = THEMES.map((theme) => theme.name).filter(isSpexTheme);

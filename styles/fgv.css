@@ -24,8 +24,8 @@
  * The dark ones among the spex themes count as dark, Ridå except on its paper (the surfaces listed in spex/curtain.css;
  * keep the two lists alike). `:where` keeps the variant exactly as specific as `.dark *` alone.
  */
-@custom-variant dark (&:is(.dark *, :where(.spex-silent, .spex-nights) *, :where(.spex-curtain) :where(:not([data-slot="card"], [data-slot="table-container"], .bg-card, [data-slot="sidebar-inner"], [data-slot="sidebar"][data-mobile="true"], [data-slot$="dialog-content"], [data-slot="dropdown-menu-content"], [data-slot="dropdown-menu-sub-content"], [data-slot="popover-content"], [data-slot="select-content"], [data-slot="alert"]):not([data-slot="card"] *, [data-slot="table-container"] *, .bg-card *, [data-slot="sidebar-inner"] *, [data-slot="sidebar"][data-mobile="true"] *, [data-slot$="dialog-content"] *, [data-slot="dropdown-menu-content"] *, [data-slot="dropdown-menu-sub-content"] *, [data-slot="popover-content"] *, [data-slot="select-content"] *, [data-slot="alert"] *))));
-@custom-variant spex (&:is(:root[class*="spex-"] *));
+@custom-variant dark (&:is(.dark *, :where(.theme-silent, .theme-nights) *, :where(.theme-curtain) :where(:not([data-slot="card"], [data-slot="table-container"], .bg-card, [data-slot="sidebar-inner"], [data-slot="sidebar"][data-mobile="true"], [data-slot$="dialog-content"], [data-slot="dropdown-menu-content"], [data-slot="dropdown-menu-sub-content"], [data-slot="popover-content"], [data-slot="select-content"], [data-slot="alert"]):not([data-slot="card"] *, [data-slot="table-container"] *, .bg-card *, [data-slot="sidebar-inner"] *, [data-slot="sidebar"][data-mobile="true"] *, [data-slot$="dialog-content"] *, [data-slot="dropdown-menu-content"] *, [data-slot="dropdown-menu-sub-content"] *, [data-slot="popover-content"] *, [data-slot="select-content"] *, [data-slot="alert"] *))));
+@custom-variant spex (&:is(:root[class*="theme-"] *));
 
 @theme inline {
   --color-background: var(--background);

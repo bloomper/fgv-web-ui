@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { cleanup, render, screen, within } from "@testing-library/react";
+import { cleanup, render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { NextIntlClientProvider } from "next-intl";
 import { fgvMessages } from "../i18n.js";
@@ -74,14 +74,16 @@ describe("the header toggles", () => {
     render(withShell(<ModeToggle />));
 
     await userEvent.click(screen.getByRole("button", { name: sv.toggleTheme }));
-    await userEvent.click(await screen.findByRole("menuitem", { name: sv.themes["spex-poster"] }));
+    await userEvent.click(await screen.findByRole("menuitem", { name: sv.themes["theme-poster"] }));
 
-    expect(setTheme).toHaveBeenCalledWith("spex-poster");
-    expect(document.cookie).toContain("theme=spex-poster");
+    expect(setTheme).toHaveBeenCalledWith("theme-poster");
+    expect(document.cookie).toContain("theme=theme-poster");
 
+    // The menu that was clicked is gone before it is opened again, or the closing one could be found
+    await waitFor(() => expect(screen.queryByRole("menu")).toBeNull());
     await userEvent.click(screen.getByRole("button", { name: sv.toggleTheme }));
     const group = await screen.findByRole("group", { name: sv.spexThemes });
-    const chosen = within(group).getByRole("menuitem", { name: sv.themes["spex-poster"] });
+    const chosen = within(group).getByRole("menuitem", { name: sv.themes["theme-poster"] });
     expect(chosen.getAttribute("aria-current")).toBe("true");
   });
 
@@ -107,7 +109,7 @@ describe("the header toggles", () => {
     await userEvent.click(screen.getByRole("button", { name: sv.toggleTheme }));
     await userEvent.click(await screen.findByRole("menuitem", { name: sv.themes.surprise }));
 
-    expect(setTheme).toHaveBeenCalledWith(expect.stringMatching(/^spex-/));
+    expect(setTheme).toHaveBeenCalledWith(expect.stringMatching(/^theme-/));
     expect(document.cookie).toContain("theme=surprise");
   });
 

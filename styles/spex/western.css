@@ -17,7 +17,7 @@
     U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
-:root.spex-western {
+:root.theme-western {
   color-scheme: light !important;
 
   --spex-display: "Rye", serif;
@@ -61,7 +61,7 @@
   --sidebar-ring: #fbecd0;
 }
 
-:root.spex-western [data-site-header] {
+:root.theme-western [data-site-header] {
   --background: #573213;
   --foreground: #fff1d6;
   --primary: #ecd6ac;
@@ -76,18 +76,17 @@
 }
 
 /* The sun, going down behind the page */
-:root.spex-western body {
-  background-image:
+:root.theme-western {
+  --spex-backdrop:
     radial-gradient(circle at 60% 108%, rgb(214 96 32 / 42%) 0 18rem, transparent 18.2rem),
     repeating-conic-gradient(from 0deg at 60% 108%, rgb(214 128 48 / 17%) 0 5deg, transparent 5deg 10deg);
-  background-attachment: fixed;
 }
 /* A board: long, soft grain, and no lines that could be taken for something else */
-:root.spex-western [data-site-header] {
+:root.theme-western [data-site-header] {
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='900' height='60'%3E%3Cfilter id='w' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.004 .16' numOctaves='3' seed='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .13 0 0 0 0 .06 0 0 0 0 .01 1.9 0 0 0 -.72'/%3E%3C/filter%3E%3Crect width='900' height='60' filter='url(%23w)'/%3E%3C/svg%3E");
 }
 /* Nailed up */
-:root.spex-western :is([data-slot="card"], .bg-card.border:not(.rounded-full)) {
+:root.theme-western :is([data-slot="card"], .bg-card.border:not(.rounded-full)) {
   border-color: rgb(80 46 18 / 60%);
   background-image: radial-gradient(circle at 50% 7px, #4a3a2c 2.6px, transparent 3.4px);
   box-shadow: 2px 3px 6px rgb(51 32 15 / 30%);

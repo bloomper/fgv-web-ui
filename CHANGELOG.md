@@ -1,6 +1,22 @@
 # Changelog
 
-## Unreleased
+## 0.7.0
+
+What the applications had copies of:
+
+- `AppProvider` (`shell/app-provider`): texts and switching language, theme, cookie notice, toasts, form messages and
+  signing out, for each application's `provider.client.tsx`. `FgvShellProvider` takes `signOut`.
+- `NavUser`, `LogoutButton` and `useLogout`, `AboutPage`, `SupportPage`, `ErrorPage`, `GlobalErrorPage`,
+  `ConsentManager`, `FormValidation`, `DatePicker` and `PartialDatePicker`, `FileInput`, `SubmitButton`,
+  `RunJobButton`, `SpexipediaSyncStatus`.
+- The change log of Spexarkiv, Spexflix, Spexgram, Spexify and Spexipedia: `ChangeLog` and `RecordHistory`
+  (`shell/change-log`), `PeriodFilter`, and their helpers in `shell/audit`.
+- Helpers: `shell/auth` (login and logout addresses), `shell/format` (`formatInstant`), `shell/track`.
+- `server/`: `umami` (the script and its two routes), `gravatar`, and the `login-error` route.
+- Their texts are under `FgvUi`. New peer dependencies: `c15t`, `@c15t/translations`, `date-fns`, `use-intl`.
+
+Themes:
+
 
 - Seven **spex themes**, in a group of their own in the theme menu: Ridå (a stage with a curtain), Affisch (a letterpress
   poster), Stumfilm, Tusen och en natt, Kunglig, Vilda västern and Överstruket (the script during rehearsals). Each has its

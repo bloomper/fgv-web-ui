@@ -20,16 +20,17 @@
     U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
-:root.spex-curtain {
+:root.theme-curtain {
   color-scheme: dark !important;
 
   --spex-gold: oklch(0.82 0.15 85);
-  --spex-curtain: oklch(0.4 0.155 22);
+  --theme-curtain: oklch(0.4 0.155 22);
   --spex-ink: oklch(0.24 0.06 330);
   --spex-display: "Limelight", serif;
   --spex-edge: 22px;
   --spex-doodle: var(--spex-gold);
-  --spex-title-shadow: 2px 2px 0 var(--spex-curtain);
+  --spex-title-shadow: 2px 2px 0 var(--theme-curtain);
+  --spex-notice-action: oklch(0.45 0.17 18); /* the stage's gold is too light on paper */
   --spex-on-primary-panel: oklch(0.45 0.17 18);
 
   --background: oklch(0.21 0.065 330);
@@ -63,7 +64,7 @@
 }
 
 /* The paper: whatever holds text to read or fields to fill in. The same list as in the `dark` variant in fgv.css */
-:root.spex-curtain
+:root.theme-curtain
   :is(
     [data-slot="card"],
     [data-slot="table-container"],
@@ -97,8 +98,8 @@
   color: var(--foreground);
 }
 /* The header is the curtain */
-:root.spex-curtain [data-site-header] {
-  --background: var(--spex-curtain);
+:root.theme-curtain [data-site-header] {
+  --background: var(--theme-curtain);
   --foreground: oklch(0.98 0.02 85);
   --primary: var(--spex-gold);
   --primary-foreground: var(--spex-ink);
@@ -110,15 +111,14 @@
   color: var(--foreground);
 }
 
-:root.spex-curtain body {
-  background-image:
+:root.theme-curtain {
+  --spex-backdrop:
     radial-gradient(ellipse 45rem 28rem at 30% 0, oklch(0.75 0.13 85 / 16%), transparent 70%),
     radial-gradient(ellipse 40rem 30rem at 95% 20%, oklch(0.6 0.2 350 / 16%), transparent 70%);
-  background-attachment: fixed;
 }
 
 /* Footlights along the bottom edge */
-:root.spex-curtain [data-spex-decor="true"]::after {
+:root.theme-curtain [data-spex-decor="true"]::after {
   content: "";
   position: absolute;
   inset: auto 0 0;
@@ -127,7 +127,7 @@
     repeat-x;
 }
 
-:root.spex-curtain [data-site-header] {
+:root.theme-curtain [data-site-header] {
   /* One fold is as wide as one scallop, so the creases meet the points between them */
   --spex-folds: repeating-linear-gradient(
     90deg,
@@ -144,29 +144,29 @@
 
 /* The valance, hanging over the page's top padding: a gold fringe, and on it the curtain's own cloth, cut in scallops
    so its folds run on to the edge */
-:root.spex-curtain [data-site-header]::before,
-:root.spex-curtain [data-site-header]::after {
+:root.theme-curtain [data-site-header]::before,
+:root.theme-curtain [data-site-header]::after {
   content: "";
   position: absolute;
   inset: 100% 0 auto;
   height: var(--spex-edge);
   pointer-events: none;
 }
-:root.spex-curtain [data-site-header]::before {
+:root.theme-curtain [data-site-header]::before {
   background: radial-gradient(ellipse 25.5px 21px at 50% 0, var(--spex-gold) 98%, transparent) 0 0 / 44px 100% repeat-x;
 }
-:root.spex-curtain [data-site-header]::after {
-  background: var(--spex-folds) var(--spex-curtain);
+:root.theme-curtain [data-site-header]::after {
+  background: var(--spex-folds) var(--theme-curtain);
   mask: radial-gradient(ellipse 21.5px 17.5px at 50% 0, black 97%, transparent) 0 0 / 44px 100% repeat-x;
 }
 
 /* An empty list is an empty stage, with a lone spotlight */
-:root.spex-curtain [data-slot="empty"] {
+:root.theme-curtain [data-slot="empty"] {
   background:
     radial-gradient(ellipse 11rem 2rem at 50% calc(100% - 2.5rem), oklch(0.9 0.12 88 / 30%), transparent 75%),
     conic-gradient(from 165deg at 50% -4rem, transparent, oklch(0.9 0.12 88 / 22%) 4deg 26deg, transparent 30deg);
 }
 
-:root.spex-curtain :is([data-slot="card"], .bg-card.border) {
+:root.theme-curtain :is([data-slot="card"], .bg-card.border) {
   border-color: oklch(0.24 0.06 330 / 45%);
 }

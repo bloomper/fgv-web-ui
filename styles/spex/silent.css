@@ -8,7 +8,7 @@
     U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
-:root.spex-silent {
+:root.theme-silent {
   color-scheme: dark !important;
 
   --spex-display: "Federo", serif;
@@ -51,7 +51,7 @@
   --sidebar-ring: #e8e8e8;
 }
 
-:root.spex-silent [data-site-header] {
+:root.theme-silent [data-site-header] {
   --background: #000000;
   --foreground: #f2f2f2;
   --primary: #dedede;
@@ -66,15 +66,14 @@
 }
 
 /* The projector's beam, the dark corners of the picture, and grain */
-:root.spex-silent body {
-  background-image:
+:root.theme-silent {
+  --spex-backdrop:
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .16 0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23g)'/%3E%3C/svg%3E"),
     conic-gradient(from 236deg at 104% -6%, transparent, rgb(255 255 255 / 11%) 6deg 24deg, transparent 34deg),
     radial-gradient(ellipse at center, #232323, #0b0b0b 80%);
-  background-attachment: fixed;
 }
 /* A title card */
-:root.spex-silent h1 {
+:root.theme-silent h1 {
   display: inline-block;
   max-width: calc(100% - 14px);
   color: var(--foreground);
@@ -85,10 +84,10 @@
   padding: 0.25em 0.7em;
 }
 /* Pictures are in black and white until one points at them; opened in full they keep their colours */
-:root.spex-silent [data-slot="sidebar-inset"] img {
+:root.theme-silent [data-slot="sidebar-inset"] img {
   filter: grayscale(1) contrast(1.08);
   transition: filter 300ms;
 }
-:root.spex-silent [data-slot="sidebar-inset"] :is(img:hover, a:hover img, button:hover img) {
+:root.theme-silent [data-slot="sidebar-inset"] :is(img:hover, a:hover img, button:hover img) {
   filter: none;
 }

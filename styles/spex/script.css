@@ -8,7 +8,7 @@
     U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
-:root.spex-script {
+:root.theme-script {
   color-scheme: light !important;
 
   --spex-display: "Special Elite", monospace;
@@ -50,7 +50,7 @@
   --sidebar-ring: #2a2618;
 }
 
-:root.spex-script [data-site-header] {
+:root.theme-script [data-site-header] {
   --background: #e3c27a;
   --foreground: #2a2110;
   --primary: #2a2110;
@@ -65,7 +65,7 @@
 }
 
 /* The title is gone over with a highlighter */
-:root.spex-script h1 {
+:root.theme-script h1 {
   display: inline-block;
   max-width: 100%;
   color: var(--foreground);
@@ -73,7 +73,7 @@
   background: linear-gradient(177deg, transparent 22%, #fbe65f 24% 84%, transparent 87%);
 }
 /* And the headings are underlined, in red and by hand */
-:root.spex-script h2 {
+:root.theme-script h2 {
   display: inline-block;
   max-width: 100%;
   padding-bottom: 5px;
@@ -81,9 +81,9 @@
     0 100% / 100% 6px no-repeat;
 }
 /* Where one is in the menu is ringed in red pencil */
-:root.spex-script [data-slot="sidebar-menu-button"][data-active="true"] {
+:root.theme-script [data-slot="sidebar-menu-button"][data-active="true"] {
   box-shadow: inset 0 0 0 2px #c4202b;
 }
-:root.spex-script :is([data-slot="card"], .bg-card.border:not(.rounded-full)) {
+:root.theme-script :is([data-slot="card"], .bg-card.border:not(.rounded-full)) {
   box-shadow: 1px 2px 5px rgb(35 35 35 / 22%);
 }
