@@ -82,17 +82,9 @@
     repeating-conic-gradient(from 0deg at 60% 108%, rgb(214 128 48 / 17%) 0 5deg, transparent 5deg 10deg);
   background-attachment: fixed;
 }
-/* Boards */
+/* A board: long, soft grain, and no lines that could be taken for something else */
 :root.spex-western [data-site-header] {
-  background-image:
-    repeating-linear-gradient(transparent 0 17px, rgb(0 0 0 / 38%) 17px 19px),
-    repeating-linear-gradient(
-      91deg,
-      rgb(255 220 170 / 6%) 0 3px,
-      transparent 3px 11px,
-      rgb(0 0 0 / 8%) 11px 13px,
-      transparent 13px 29px
-    );
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='900' height='60'%3E%3Cfilter id='w' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.004 .16' numOctaves='3' seed='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .13 0 0 0 0 .06 0 0 0 0 .01 1.9 0 0 0 -.72'/%3E%3C/filter%3E%3Crect width='900' height='60' filter='url(%23w)'/%3E%3C/svg%3E");
 }
 /* Nailed up */
 :root.spex-western :is([data-slot="card"], .bg-card.border:not(.rounded-full)) {
