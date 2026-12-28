@@ -234,6 +234,29 @@
 :root[class*="theme-"] .sticky.top-\(--header-height\) {
   padding-top: var(--spex-edge);
 }
+/*
+ * A bar in the page keeps clear of the edge, and keeps its own padding: a strip as high as the edge, right under the
+ * header, hides what would show between them. Not Spexgram's month headings, which follow close on what is above them.
+ */
+:root[class*="theme-"] .fgv-page-bar.sticky.top-\(--header-height\):not(h2) {
+  top: calc(var(--header-height) + var(--spex-edge));
+  padding-top: revert-layer;
+}
+@media (width < 80rem) {
+  :root[class*="theme-"] [data-slot="sidebar-inset"]:has(.fgv-page-bar.sticky.top-\(--header-height\):not(h2))::before {
+    content: "";
+    position: sticky;
+    top: var(--header-height);
+    z-index: 30;
+    flex: none;
+    height: var(--spex-edge);
+    margin-block: calc(0.375rem - var(--spex-edge)) -0.375rem;
+    background: var(--spex-backdrop, none);
+    background-attachment: fixed;
+    background-color: var(--background);
+    pointer-events: none;
+  }
+}
 /* A toolbar with a frame of its own keeps clear of the edge instead */
 :root[class*="theme-"] .sticky.top-\(--header-height\).rounded-lg {
   top: calc(var(--header-height) + var(--spex-edge));

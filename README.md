@@ -214,6 +214,7 @@ is downloaded only when its theme is on.
 | `shell/about-page`, `shell/support-page`                       | The pages, with the application's `About.heading`, `About.description` and `Support.description`                                                     |
 | `shell/error-page`, `shell/global-error-page`                  | `app/(app)/error.tsx` and `app/global-error.tsx`, one line each: `export { ErrorPage as default } from …`                                            |
 | `shell/date-picker`, `shell/file-input`, `shell/submit-button` | Form fields in the application's language, not the browser's                                                                                         |
+| `shell/scroll-arrows`                                          | `ScrollArrows`: arrows and fades at the ends of a row that scrolls sideways                                                                          |
 | `shell/change-log`, `shell/audit`, `shell/period-filter`       | The change log; the application gives `getLog`, `getActors`, its events, record types and links, and its texts under `Audit.action` and `Audit.type` |
 | `shell/run-job-button`, `shell/spexipedia-sync-status`         | The maintenance page                                                                                                                                 |
 | `shell/auth`, `shell/format`, `shell/track`                    | Login and logout addresses, instants in Swedish time, counting events in Umami                                                                       |

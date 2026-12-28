@@ -11,6 +11,8 @@ What the applications had copies of:
   `RunJobButton`, `SpexipediaSyncStatus`.
 - The change log of Spexarkiv, Spexflix, Spexgram, Spexify and Spexipedia: `ChangeLog` and `RecordHistory`
   (`shell/change-log`), `PeriodFilter`, and their helpers in `shell/audit`.
+- `ScrollArrows` (`shell/scroll-arrows`), from Nyuppsättning's tabs: arrows at the ends of a row that scrolls sideways.
+- English is the British flag in the language menu.
 - Helpers: `shell/auth` (login and logout addresses), `shell/format` (`formatInstant`), `shell/track`.
 - `server/`: `umami` (the script and its two routes), `gravatar`, and the `login-error` route.
 - Their texts are under `FgvUi`. New peer dependencies: `c15t`, `@c15t/translations`, `date-fns`, `use-intl`.

@@ -3,6 +3,8 @@
   "toggle": "Toggle",
   "showMenu": "Show menu",
   "hideMenu": "Hide menu",
+  "scrollBack": "Show previous",
+  "scrollOn": "Show more",
   "toggleTheme": "Change theme",
   "spexThemes": "Theme",
   "themes": {

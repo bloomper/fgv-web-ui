@@ -29,7 +29,7 @@ import {
   DropdownMenuTrigger,
 } from "../ui/dropdown-menu.js";
 import { useIsClient } from "../hooks/use-is-client.js";
-import { SE, US } from "./flags.js";
+import { GB, SE } from "./flags.js";
 import { Revolver } from "./revolver.js";
 import { useFgvShell } from "./shell-provider.js";
 import { isSpexTheme, rememberTheme, resolveTheme, SPEX_THEMES, type ThemeChoice, themeFromCookies } from "./themes.js";
@@ -144,7 +144,7 @@ type FlagIcon = React.ComponentType<React.SVGProps<SVGSVGElement>>;
 
 const LANGUAGES: ReadonlyArray<{ code: string; label: string; icon: FlagIcon }> = [
   { code: "sv", label: "Svenska", icon: SE },
-  { code: "en", label: "English", icon: US },
+  { code: "en", label: "English", icon: GB },
 ];
 
 /** The language menu in the header. It switches through the application's `changeLocale` (FgvShellProvider). */

@@ -36,11 +36,6 @@ const CONTRIBUTORS: ReadonlyArray<Contributor> = [
     image:
       "https://lh3.googleusercontent.com/a-/ALV-UjValcmsFsvTq4pj9PtCJ2xgSmmo0Cg58_47JeygCwq84CzEiGg=s480-p-k-rw-no",
   },
-  {
-    name: "Emil Reinfeldt",
-    nickName: "Ministern",
-    image: "https://gravatar.com/avatar/ea11d8104bc579a900cdd80be8457a8c47c3fd4e87de9eb02bf0a35666c6ddf3?s=200",
-  },
 ];
 
 /**
@@ -80,7 +75,7 @@ export function AboutPage({
               contributors.map((person) => (
                 <Card
                   key={person.name}
-                  className="bg-sidebar/50 hover:bg-sidebar group overflow-hidden border-none backdrop-blur-sm transition-all"
+                  className="bg-sidebar/50 hover:bg-sidebar group overflow-hidden border-none backdrop-blur-sm transition-all sm:last:odd:col-span-2 sm:last:odd:mx-auto sm:last:odd:w-[calc(50%-0.75rem)]"
                 >
                   <CardContent className="flex items-center gap-5 p-6">
                     <Avatar className="border-primary/20 size-16 border-2 transition-transform group-hover:scale-110">
