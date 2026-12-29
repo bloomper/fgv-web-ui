@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.8.0
 
 - Medlemskap keeps its name in English too, in the application switcher, as the other applications do.
 
