@@ -1,5 +1,22 @@
 # Changelog
 
+## 0.9.0
+
+- **A theme for every spex** with a poster, 97 of them, after its poster and its story: colours, lettering, the header's
+  edge, a pattern, what stands at the foot of the page, and drawings (a camel for Ali Baba, a medal with a dynamite cigar
+  for Nobel). They are set in 19 worlds, from antiquity to the stars.
+- **Dagens spex** takes the place of Överraska mig: another spex every day, the same one in every application. The menu
+  says which. Who had chosen Överraska mig gets it without doing anything.
+- **Välj spex…** opens a picker with the spex' posters by decade, a search and a filter by spex category. A choice shows
+  at once, and links to the spex' page in Spexipedia.
+- The themes are made in `spex/catalogue.ts`, one entry each. `npm run spex:status` tells which spex in Spexipedia have a
+  poster but no theme, `spex:build` generates the CSS and lists, and `spex:gallery` shows them all. See the README.
+- The posters come from Spexipedia (`/api/posters/<slug>`, from its next version). An application says where that is with
+  `<SpexipediaAddress />` (`server/spexipedia-address`) in its root layout, beside `<Umami />`. Without it, or without an
+  answer, the picker shows the spex' own drawings instead.
+- What the spex themes draw is loaded when one is on, not with every page.
+- `ThemeChoice` can be `spex-<slug>`; `spexOf(choice)` gives its spex. `resolveTheme` and `themeBase` know them.
+
 ## 0.8.0
 
 - Medlemskap keeps its name in English too, in the application switcher, as the other applications do.
