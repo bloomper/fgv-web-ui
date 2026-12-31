@@ -5,24 +5,16 @@ import { createPortal } from "react-dom";
 import { useTheme } from "next-themes";
 import { useIsClient } from "../hooks/use-is-client.js";
 import type { ApplicationId } from "./applications.js";
-import { DOODLES, SIGNATURES, THEME_DOODLES } from "./spex-doodles.js";
-import { isSpexTheme } from "./themes.js";
+import { isSpexTheme, wornSpex } from "./themes.js";
 
-function Doodle({ children, ...props }: React.SVGProps<SVGSVGElement>) {
-  return (
-    <svg
-      viewBox="0 0 100 100"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2.5"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      focusable="false"
-      {...props}
-    >
-      {children}
-    </svg>
-  );
+// Fetched when a spex theme is on, not with every page
+const ThemeDecor = React.lazy(() => import("./spex-stage.js").then((stage) => ({ default: stage.ThemeDecor })));
+const SpexDecorOf = React.lazy(() => import("./spex-stage.js").then((stage) => ({ default: stage.SpexDecorOf })));
+const Signature = React.lazy(() => import("./spex-stage.js").then((stage) => ({ default: stage.Signature })));
+
+/** The id of the spex whose own theme the page is in, if any. */
+export function useWornSpex(): string | undefined {
+  return React.useSyncExternalStore(wornSpex.subscribe, wornSpex.get, () => undefined);
 }
 
 /** The spex theme the page is in, if any; none on the server, which does not know the theme. */
@@ -36,8 +28,9 @@ function useSpexTheme() {
 /** The stage behind every page in the spex themes. `ThemeProvider` renders it; applications need not. */
 export function SpexDecor() {
   const theme = useSpexTheme();
+  const spex = useWornSpex();
 
-  if (!theme) {
+  if (!theme && !spex) {
     return null;
   }
 
@@ -46,21 +39,22 @@ export function SpexDecor() {
       data-spex-decor
       aria-hidden="true"
     >
-      {THEME_DOODLES[theme].map((doodle, index) => (
-        <Doodle
-          key={index}
-          data-doodle={index + 1}
-        >
-          {DOODLES[doodle]}
-        </Doodle>
-      ))}
+      <React.Suspense fallback={null}>
+        {spex ? <SpexDecorOf id={spex} /> : theme && <ThemeDecor theme={theme} />}
+      </React.Suspense>
     </div>
   );
 }
 
-/** The application's own doodle. `SiteHeader` renders it, as it knows which application it is. */
+/**
+ * The drawing in the bottom corner: the application's own, or the spex' in a spex' own theme. `SiteHeader` renders it, as
+ * it knows which application it is.
+ */
 export function SpexSignature({ application }: { application: ApplicationId }) {
-  if (!useSpexTheme()) {
+  const theme = useSpexTheme();
+  const spex = useWornSpex();
+
+  if (!theme && !spex) {
     return null;
   }
 
@@ -69,7 +63,12 @@ export function SpexSignature({ application }: { application: ApplicationId }) {
       data-spex-decor="signature"
       aria-hidden="true"
     >
-      <Doodle>{SIGNATURES[application]}</Doodle>
+      <React.Suspense fallback={null}>
+        <Signature
+          application={application}
+          spex={spex}
+        />
+      </React.Suspense>
     </div>,
     document.body
   );

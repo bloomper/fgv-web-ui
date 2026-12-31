@@ -1,14 +1,17 @@
 import { existsSync, readFileSync } from "node:fs";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { fgvMessages } from "../i18n.js";
 import {
   isThemeChoice,
   resolveTheme,
-  SPEX_THEMES,
+  spexOf,
   themeBase,
   themeCookieDomain,
   themeFromCookies,
+  THEMED_SPEX,
   THEMES,
+  wearSpex,
+  wornSpex,
 } from "./themes.js";
 
 describe("themes", () => {
@@ -31,13 +34,38 @@ describe("themes", () => {
     expect(isThemeChoice("neon")).toBe(false);
   });
 
-  it("surprises with another spex theme each day, and all of them in turn", () => {
+  it("has another spex each day, and all of them in turn", () => {
     const day = 86_400_000;
-    const week = SPEX_THEMES.map((_, index) => resolveTheme("surprise", index * day));
+    const turn = THEMED_SPEX.map((_, index) => spexOf("surprise", index * day)!);
 
-    expect(new Set(week)).toEqual(new Set(SPEX_THEMES));
-    expect(resolveTheme("surprise", day + 5)).toBe(resolveTheme("surprise", 2 * day - 1));
+    // Should this fail, the number of spex has become a multiple of SPEX_STEP: change it to another prime
+    expect(new Set(turn).size).toBe(THEMED_SPEX.length);
+    expect(spexOf("surprise", day + 5)).toBe(spexOf("surprise", 2 * day - 1));
+    expect(resolveTheme("surprise", 0)).toBe(turn[0].theme);
     expect(resolveTheme("dark")).toBe("dark");
+  });
+
+  it("knows a chosen spex, and the light or dark theme that wears it", () => {
+    expect(isThemeChoice("spex-1997-ali-baba")).toBe(true);
+    expect(isThemeChoice("spex-1997-nobody")).toBe(false);
+    expect(themeFromCookies("theme=spex-1996-nobel")).toBe("spex-1996-nobel");
+    expect(resolveTheme("spex-1997-ali-baba")).toBe("theme-spex-dark");
+    expect(themeBase("spex-1997-ali-baba")).toBe("dark");
+    expect(themeBase("spex-1996-nobel")).toBe("light");
+  });
+
+  it("puts the spex on the root element, and takes it off again", () => {
+    const changed = vi.fn();
+    const stop = wornSpex.subscribe(changed);
+
+    wearSpex("spex-1997-ali-baba");
+    expect(document.documentElement.dataset).toMatchObject({ spex: "1997-ali-baba", spexWorld: "orient" });
+    expect(wornSpex.get()).toBe("1997-ali-baba");
+    wearSpex("dark");
+    expect(document.documentElement.dataset.spex).toBeUndefined();
+    expect(document.documentElement.dataset.spexWorld).toBeUndefined();
+    expect(changed).toHaveBeenCalledTimes(2);
+    stop();
   });
 
   it("gives every theme a stylesheet that says whether it is light or dark, as the list does", () => {

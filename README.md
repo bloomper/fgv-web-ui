@@ -15,7 +15,7 @@ from one application's content stay in that application.
 | `@bloomper/fgv-web-ui/styles.css`    | Theme tokens (light, dark and the spex themes), base layer, `link-row` / `row-link`, header touch targets, print rules                                                                                                                                                                                                                                        |
 | `@bloomper/fgv-web-ui/ui/<name>`     | The shadcn `base-vega` components: `button`, `dialog`, `sidebar`, `dropdown-menu`, …                                                                                                                                                                                                                                                                          |
 | `@bloomper/fgv-web-ui/shell/<name>`  | The application shell: `site-header`, `app-switcher`, `applications`, `sidebar-parts`, `nav-main`, `toggles`, `page-header`, `dialogs`, `confirm-button`, `data-empty`, `server-pagination`, `pagination`, `data-filter`, `url-filters`, `link-tabs`, `chips`, `status-pages`, `logo`, `logo-text`, `logo-home`, `theme-provider`, `themes`, `shell-provider` |
-| `@bloomper/fgv-web-ui/server/<name>` | For the server only: `umami`, `gravatar`, `login-error`                                                                                                                                                                                                                                                                                                       |
+| `@bloomper/fgv-web-ui/server/<name>` | For the server only: `umami`, `gravatar`, `login-error`, `spexipedia-address`                                                                                                                                                                                                                                                                                 |
 | `@bloomper/fgv-web-ui/messages`      | `withFgvMessages(locale, messages)`, which adds the shell's texts under `FgvUi`                                                                                                                                                                                                                                                                               |
 | `@bloomper/fgv-web-ui/utils`         | `cn`                                                                                                                                                                                                                                                                                                                                                          |
 | `@bloomper/fgv-web-ui/hooks/<name>`  | `use-is-client`, `use-mobile`, `use-scroll-ends`, `use-server-state`                                                                                                                                                                                                                                                                                          |
@@ -183,8 +183,9 @@ give `css/no-invalid-properties` the option `{ allowUnknownVariables: true }`.
 
 ### 10. Themes
 
-Light, dark and system, and a group of playful ones, the spex themes (`theme-curtain`, `theme-poster`, …), with "surprise" for
-a new one every day. `shell/themes` lists them; `ThemeProvider` hands them to next-themes and shares the choice between the
+Light, dark and system; a group of playful ones, the spex themes (`theme-curtain`, `theme-poster`, …); and a theme for
+each spex, chosen by name (`spex-1997-ali-baba`) or as the spex of the day (`surprise`), a new one every day.
+`shell/themes` lists them; `ThemeProvider` hands them to next-themes and shares the choice between the
 applications through the `theme` cookie. To work in all of them:
 
 - Use the tokens (`bg-card`, `text-link`, `border-border`), not fixed colours. A surface can be light in a dark theme: in
@@ -205,6 +206,44 @@ A new spex theme is:
 
 The display fonts are in `styles/fonts/` with their licences (SIL Open Font License; Special Elite is Apache 2.0). A font
 is downloaded only when its theme is on.
+
+#### A theme for a new spex
+
+Every spex with a poster has a theme of its own, made in one place: its entry in `spex/catalogue.ts`. A revival has none of
+its own. The poster itself is not kept here: the picker shows it from Spexipedia (`/api/posters/<slug>`), as it is there now,
+or the spex' own mark where it cannot. For that, and for the links to the spex' pages, the application's root layout says
+where Spexipedia is, beside `<Umami />`:
+
+```tsx
+<Suspense>
+  <SpexipediaAddress />
+</Suspense>
+```
+
+It comes from `@bloomper/fgv-web-ui/server/spexipedia-address` and reads `SPEXIPEDIA_WEB_URL`.
+
+1. See what is missing. It lists the spex that have a poster in Spexipedia but no theme, with their category, the address of
+   the poster and the short description, and ends with an error while something is missing:
+
+   ```bash
+   npm run spex:status -- https://<Spexipedia's API_HOST>/api/graphql
+   ```
+
+   `SPEXIPEDIA_GRAPHQL_URL` does as well as the argument. Where the API is not reachable, give a file with its answer to the
+   query that the command prints when it is run without an address.
+
+2. Add the entry, in the order of the slugs: the slug and title from Spexipedia, the spex category, a world
+   (`spex/worlds.ts`), five colours from the poster (page, header, sidebar, trim, buttons) and four drawings, the first being
+   the spex' own mark. Look at the poster and read the story: what people remember makes the theme, not the colours alone.
+3. If a drawing is missing, add it to `src/shell/spex-props.ts`: one path of lines on a field of 100 by 100.
+4. `npm run spex:build` writes the generated files (`*.generated.*`), which are committed. It also adjusts the colours that
+   would be hard to read.
+5. `npm run spex:gallery`, and look at `.gallery/index.html`. `npm test` checks the contrast, the drawings, and
+   that the generated files are up to date.
+6. Release a new version and update the applications. Until all have it, the spex of the day can differ between them.
+
+A new world is an entry in `spex/worlds.ts`, with its name under `spexWorlds` in `src/messages/`. What stands at the foot of
+the page is in `src/shell/spex-scenes.ts`.
 
 ### 11. What else is shared
 

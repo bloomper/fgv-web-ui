@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { cleanup, render, screen, waitFor, within } from "@testing-library/react";
+import { cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { NextIntlClientProvider } from "next-intl";
 import { fgvMessages } from "../i18n.js";
@@ -12,7 +12,8 @@ import { FgvShellProvider } from "./shell-provider.js";
 import { LanguageToggle, ModeToggle } from "./toggles.js";
 import { ConfirmButton } from "./confirm-button.js";
 import { type Dialogs, DialogsProvider, useDialogs } from "./dialogs.js";
-import { SPEX_THEMES } from "./themes.js";
+import { SPEX_THEMES, spexOf, THEMED_SPEX, wearSpex } from "./themes.js";
+import { SPEXIPEDIA_META } from "./spexipedia.js";
 import { Page, PageHeader } from "./page-header.js";
 
 const sv = fgvMessages.sv;
@@ -54,6 +55,8 @@ beforeEach(() => {
   vi.clearAllMocks();
   pathname = "/";
   theme = undefined;
+  wearSpex(undefined);
+  document.head.innerHTML = "";
 });
 
 afterEach(cleanup);
@@ -103,14 +106,71 @@ describe("the header toggles", () => {
     expect(new Set(icons).size).toBe(SPEX_THEMES.length);
   });
 
-  it("remembers the surprise, and sets the day's theme", async () => {
+  it("wears the spex of the day, and says which one it is", async () => {
     render(withShell(<ModeToggle />));
 
     await userEvent.click(screen.getByRole("button", { name: sv.toggleTheme }));
-    await userEvent.click(await screen.findByRole("menuitem", { name: sv.themes.surprise }));
 
-    expect(setTheme).toHaveBeenCalledWith(expect.stringMatching(/^theme-/));
+    const today = spexOf("surprise")!;
+    const item = await screen.findByRole("menuitem", { name: new RegExp(`${sv.themes.surprise}.*${today.year}`) });
+
+    await userEvent.click(item);
+
+    expect(setTheme).toHaveBeenCalledWith(today.theme);
     expect(document.cookie).toContain("theme=surprise");
+    expect(document.documentElement.dataset.spex).toBe(today.id);
+  });
+
+  it("lets the user look for a spex and wear it, with the dialog still open", async () => {
+    document.head.innerHTML = `<meta name="${SPEXIPEDIA_META}" content="https://spexipedia.example.org/">`;
+    render(withShell(<ModeToggle />));
+
+    await userEvent.click(screen.getByRole("button", { name: sv.toggleTheme }));
+    await userEvent.click(await screen.findByRole("menuitem", { name: new RegExp(sv.spexPicker.choose) }));
+
+    const dialog = await screen.findByRole("dialog", { name: sv.spexPicker.title });
+
+    expect(within(dialog).getAllByRole("radio")).toHaveLength(THEMED_SPEX.length);
+
+    await userEvent.type(within(dialog).getByRole("searchbox"), "caesarion 1953");
+    expect(within(dialog).getAllByRole("radio")).toHaveLength(1);
+
+    await userEvent.clear(within(dialog).getByRole("searchbox"));
+    await userEvent.selectOptions(within(dialog).getByRole("combobox"), "Veraspexet");
+    expect(within(dialog).getByRole("radio", { name: /Taj Mahal/ })).toBeInTheDocument();
+    expect(within(dialog).queryByRole("radio", { name: /Ali Baba/ })).toBeNull();
+    await userEvent.selectOptions(within(dialog).getByRole("combobox"), "Gamla Chalmersspexet");
+    await userEvent.click(within(dialog).getByRole("radio", { name: /Ali Baba/ }));
+
+    expect(setTheme).toHaveBeenCalledWith("theme-spex-dark");
+    expect(document.cookie).toContain("theme=spex-1997-ali-baba");
+    expect(document.documentElement.dataset.spex).toBe("1997-ali-baba");
+    expect(track).toHaveBeenCalledWith("theme-change", { theme: "spex-1997-ali-baba" });
+    expect(within(dialog).getByRole("radio", { name: /Ali Baba/ })).toBeChecked();
+    const poster = () =>
+      within(dialog)
+        .getByRole("radio", { name: /Ali Baba/ })
+        .closest("label")!
+        .querySelector("img");
+
+    expect(poster()).toHaveAttribute("src", "https://spexipedia.example.org/api/posters/1997-ali-baba");
+    // Spexipedia is down, or has no poster: the spex' own mark
+    fireEvent.error(poster()!);
+    expect(poster()).toBeNull();
+    expect(within(dialog).getByRole("link", { name: /Ali Baba/ })).toHaveAttribute(
+      "href",
+      "https://spexipedia.example.org/spex/1997-ali-baba"
+    );
+  });
+
+  it("takes the spex off with another theme", async () => {
+    wearSpex("spex-1996-nobel");
+    render(withShell(<ModeToggle />));
+
+    await userEvent.click(screen.getByRole("button", { name: sv.toggleTheme }));
+    await userEvent.click(await screen.findByRole("menuitem", { name: sv.themes.light }));
+
+    expect(document.documentElement.dataset.spex).toBeUndefined();
   });
 
   it("changes the language through the application and counts the change", async () => {

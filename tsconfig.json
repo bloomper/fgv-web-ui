@@ -11,7 +11,8 @@
     "esModuleInterop": true,
     "resolveJsonModule": true,
     "isolatedModules": true,
-    "noEmit": true
+    "noEmit": true,
+    "allowImportingTsExtensions": true
   },
-  "include": ["src", "test", "vitest.config.mts", "vitest.setup.ts"]
+  "include": ["src", "spex", "scripts/*.ts", "test", "vitest.config.mts", "vitest.setup.ts"]
 }

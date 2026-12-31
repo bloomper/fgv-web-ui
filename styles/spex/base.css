@@ -18,7 +18,7 @@
  */
 
 /* Charts, on the dark ones */
-:root:is(.theme-curtain, .theme-silent, .theme-nights) {
+:root:is(.theme-curtain, .theme-silent, .theme-nights, .theme-spex-dark) {
   --chart-1: oklch(0.82 0.15 85);
   --chart-2: oklch(0.7 0.17 25);
   --chart-3: oklch(0.72 0.12 190);

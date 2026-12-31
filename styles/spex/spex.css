@@ -1,0 +1,134 @@
+/*
+ * The themes of the spex themselves (theme-spex-light and theme-spex-dark). Which spex it is, and the world it is set in,
+ * are on the root element (`data-spex`, `data-spex-world`); spex.generated.css has their colours and shapes. This is how
+ * those become the tokens.
+ */
+:root.theme-spex-light {
+  color-scheme: light !important;
+}
+:root.theme-spex-dark {
+  color-scheme: dark !important;
+}
+
+:root:is(.theme-spex-light, .theme-spex-dark) {
+  --spex-doodle: var(--sx-line);
+  --spex-frame: color-mix(in oklab, var(--sx-line) 60%, transparent);
+  --spex-on-primary-panel: var(--sx-link);
+  --spex-button-shadow: 0 0 0 1px var(--sx-trim), 0 3px 0 color-mix(in oklab, var(--sx-side) 55%, transparent);
+
+  --background: var(--sx-page);
+  --foreground: var(--sx-ink);
+  --card: var(--sx-card);
+  --card-foreground: var(--sx-ink);
+  --popover: var(--sx-card);
+  --popover-foreground: var(--sx-ink);
+  --primary: var(--sx-action);
+  --primary-foreground: var(--sx-on-action);
+  --link: var(--sx-link);
+  --secondary: var(--sx-side);
+  --secondary-foreground: var(--sx-on-side);
+  --muted: var(--sx-muted);
+  --muted-foreground: var(--sx-soft);
+  --accent: var(--sx-accent);
+  --accent-foreground: var(--sx-ink);
+  --destructive: var(--sx-bad);
+  --border: var(--spex-frame);
+  --input: var(--sx-line);
+  --ring: var(--sx-link);
+  --sidebar: var(--sx-side);
+  --sidebar-foreground: var(--sx-on-side);
+  --sidebar-primary: var(--sx-trim);
+  --sidebar-primary-foreground: var(--sx-on-trim);
+  --sidebar-accent: var(--sx-side-deep);
+  --sidebar-border: color-mix(in oklab, var(--sx-trim) 45%, transparent);
+  --sidebar-accent-foreground: var(--sx-on-side);
+  --sidebar-ring: var(--sx-on-side);
+}
+
+:root.theme-spex-dark {
+  /* Fields are tinted with it on the dark ones */
+  --input: color-mix(in oklab, var(--sx-line) 65%, transparent);
+}
+
+:root:is(.theme-spex-light, .theme-spex-dark) [data-site-header] {
+  --background: var(--sx-bar);
+  --foreground: var(--sx-on-bar);
+  --primary: var(--sx-trim);
+  --primary-foreground: var(--sx-on-trim);
+  --muted: var(--sx-bar-deep);
+  --muted-foreground: var(--sx-on-bar);
+  --accent: var(--sx-bar-deep);
+  --accent-foreground: var(--sx-on-bar);
+  --border: var(--sx-bar-line);
+  --input: var(--sx-bar-line);
+  --ring: var(--sx-on-bar);
+}
+
+/* The header's edge is two shapes, cut out of the header's colour and the trim's, so one drawing does for every spex */
+:root:is(.theme-spex-light, .theme-spex-dark) [data-site-header]::before,
+:root:is(.theme-spex-light, .theme-spex-dark) [data-site-header]::after {
+  content: "";
+  position: absolute;
+  inset: 100% 0 auto;
+  height: var(--spex-edge);
+  pointer-events: none;
+}
+:root:is(.theme-spex-light, .theme-spex-dark) [data-site-header]::before {
+  background: var(--sx-bar);
+  mask: var(--spex-edge-bar) 0 0 / var(--spex-edge-width) 100% repeat-x;
+}
+:root:is(.theme-spex-light, .theme-spex-dark) [data-site-header]::after {
+  background: var(--sx-trim);
+  mask: var(--spex-edge-trim) 0 0 / var(--spex-edge-width) 100% repeat-x;
+}
+
+/* The drawings are what tells one spex from another, so they show a little more than the other themes' doodles */
+:root[data-spex] [data-doodle] {
+  opacity: 0.2;
+}
+:root[data-spex] [data-spex-decor="signature"] > svg {
+  opacity: 0.6;
+}
+
+/* What stands at the foot of the page */
+[data-spex-decor] > svg[data-spex-scene] {
+  inset: auto 0 0;
+  width: 100%;
+  height: clamp(7rem, 24vh, 15rem);
+  opacity: 1;
+  rotate: none;
+  animation: none;
+}
+[data-spex-scene] > :first-child {
+  fill: var(--sx-far);
+}
+[data-spex-scene] > :last-child {
+  fill: var(--sx-near);
+}
+
+/* The tiles of the picker, each in its own spex' colours */
+[data-spex-tile] {
+  border: 1px solid var(--sx-line);
+  background: var(--sx-page);
+  color: var(--sx-ink);
+}
+[data-spex-tile] > :first-child {
+  background: var(--sx-bar);
+  border-bottom: 3px solid var(--sx-trim);
+}
+/* The whole poster, whatever its shape; the spex' own mark where there is none to show */
+[data-spex-tile] > :first-child {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 5 / 7;
+  overflow: hidden;
+  color: var(--sx-bar-line);
+}
+[data-spex-tile] img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+[data-spex-tile] small {
+  color: var(--sx-soft);
+}
